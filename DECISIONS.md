@@ -62,3 +62,29 @@ Each entry: what was decided, and why. "User" marks decisions made or approved b
   solvable from every start, not that a policy will manage it.
 - **Trying is only worth it above roughly a 25 % chance of success**, compared with doing nothing, if failures look
   like hitting the wall or losing the panel.
+
+# Stage 3: scripted expert
+
+| # | Decision | Reason |
+|---|---|---|
+| 30 | (User) Stage 3 is the scripted expert, `TaskScript`, and is already complete; nothing new was built | It succeeded from 100/100 random starts in stage 2 (`outputs/report.txt`). |
+
+# Stage 4: synthetic UMI recordings
+
+## Step A: human movement, measured before use
+
+Source: 200 random recordings (seed 0) of `cup_in_the_wild` (Chi et al., arXiv 2402.10329; data listed as MIT).
+53 were skipped for tracking jumps, 147 used. Only tool path and grip width were read. Nothing is trained on it.
+Fixed on 2026-12-26, before the first synthetic recording was made. Not to be tuned.
+
+| Effect | Value used | Status |
+|---|---|---|
+| Fast tremor 6-10 Hz, RMS | 0.7 mm (0.4 to 1.4), 0.065 deg (0.05 to 0.09) | Partly measured: upper limit, probably mostly tracking noise |
+| Slow sway under 1 Hz, RMS | 1.5 mm, 0.4 deg | Estimated: only 3 of 147 recordings had a still spell of 2 s |
+| Speed | 0.65x to 1.5x | Partly measured: mixes people, places and path lengths |
+| Pauses | 0 to 3, each 0.3 to 1 s | Measured |
+| Attach signal delay | 50 to 150 ms | Estimated |
+| Short tracking losses | 1 to 3, each up to 0.25 s | Estimated |
+| Marker and panel reading error | 1 mm, 0.2 deg | Estimated, optimistic: the UMI paper reports 6.1 mm and 3.5 deg mean tracking error |
+
+The measured task is light cup handling, not carrying a 1 kg panel.

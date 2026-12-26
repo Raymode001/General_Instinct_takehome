@@ -110,3 +110,12 @@ solution so that the arm moves smoothly. It runs on a private copy of the robot.
 Robot model: `third_party/franka_emika_panda`, an unmodified subset of
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) at commit
 `0b8773ab17a2472e819ac366cd9f73d4df352435` (see its LICENSE). Written with an AI coding assistant.
+
+Hand movement was measured on 200 randomly drawn recordings of "Cup Arrangement in the Wild" (only tool path and grip
+width; nothing was trained on it and it is not included here):
+
+- Chi, Xu, Pan, Cousineau, Burchfiel, Feng, Tedrake, Song: *Universal Manipulation Interface: In-The-Wild Robot
+  Teaching Without In-The-Wild Robots*, RSS 2024, [arXiv:2402.10329](https://arxiv.org/abs/2402.10329)
+- Data: [cup_in_the_wild.zarr.zip](https://real.stanford.edu/umi/data/zarr_datasets/cup_in_the_wild.zarr.zip),
+  listed as MIT at [umi-data.github.io](https://umi-data.github.io/)
+- Script: `scripts/measure_umi.py`; numbers: `outputs/umi_human_movement.json`
