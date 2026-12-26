@@ -1,0 +1,17 @@
+# environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# secrets
+.env
+
+# the company's assignment brief, not ours to republish
+*Take-Home.pdf

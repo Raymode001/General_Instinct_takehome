@@ -1,0 +1,13 @@
+{
+ "limit": 60.0,
+ "below": {
+  "broke": false,
+  "applied": 40.0,
+  "weld_peak": 41.33036054784902
+ },
+ "above": {
+  "broke": true,
+  "applied": 60.0,
+  "weld_peak": 60.50379840429678
+ }
+}

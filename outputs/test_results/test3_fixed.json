@@ -1,0 +1,17 @@
+{
+ "attached": true,
+ "weld_broke": false,
+ "fixture_on": true,
+ "violations": [],
+ "wall_peak_n": 4.758531544628411,
+ "final_dist_mm": 0.3745784519853925,
+ "final_angle_deg": 0.0009676644008790954,
+ "final_gap_mm": -0.034535836136107,
+ "weld_peak_n": 11.069998795069068,
+ "weld_peak_nm": 0.2996299847142706,
+ "max_lead_mm": 0.9716645465429985,
+ "capped_steps": 0,
+ "steps": 201,
+ "ik_err_mm": 0.09844216961924243,
+ "success": true
+}
