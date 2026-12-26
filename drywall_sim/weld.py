@@ -1,8 +1,15 @@
 """Breakable weld: a stand-in for a suction cup, and (without a limit) for the wall fixture."""
+import math
+
 import mujoco
 import numpy as np
 
 from .geometry import mat_to_quat
+
+
+def _cross(a, b):
+    """np.cross, but fast for single vectors; this runs every 2 ms."""
+    return np.array([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]])
 
 
 class Weld:
@@ -46,13 +53,15 @@ class Weld:
         force = out[self.dof:self.dof + 3]
         hp, _ = self._pose(self.holder)
         pp, pR = self._pose(self.panel)
-        torque = pR @ out[self.dof + 3:self.dof + 6] + np.cross(pp - hp, force)
+        torque = pR @ out[self.dof + 3:self.dof + 6] + _cross(pp - hp, force)
         return force, torque
 
     def check(self):
         """Call after every physics step. Returns (force, torque, broke) magnitudes."""
-        f, t = (float(np.linalg.norm(x)) for x in self.wrench())
-        broke = self.active and (f > self.max_force or t > self.max_torque)
+        if not self.active:
+            return 0.0, 0.0, False
+        f, t = (math.sqrt(x @ x) for x in self.wrench())
+        broke = (f > self.max_force or t > self.max_torque)
         if broke:
             self.release()
         return f, t, broke

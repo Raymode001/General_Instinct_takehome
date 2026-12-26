@@ -1,4 +1,6 @@
 """Drywall environment: reset(seed) and step(action) at 10 Hz. No reward here (stage 1)."""
+import math
+
 import mujoco
 import numpy as np
 
@@ -36,6 +38,9 @@ class DrywallEnv:
         self.target = target_pose(self.cfg)
         self.kind = [self._kind(self.m.geom(g).name) for g in range(self.m.ngeom)]
         self._jp, self._jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
+        self.after_physics = None  # optional check run every 2 ms; returning True ends the step
+        self.q_lo, self.q_hi = self.m.jnt_range[:7].T.copy()
+        self.contacts_now = {}     # contacts in the latest 2 ms: {(kind, kind): normal force}
 
     @staticmethod
     def _kind(name):
@@ -92,6 +97,8 @@ class DrywallEnv:
         for _ in range(self.substeps):
             self._advance_command(dq, info)
             self._physics_step(info)
+            if self.after_physics and self.after_physics(info):
+                break
         info["wall_force"] = self.wall_force()
         return self.obs(), info
 
@@ -128,7 +135,8 @@ class DrywallEnv:
         q = self.d.qpos[:7]
         mujoco.mj_jacSite(self.m, self.d, self._jp, self._jr, self.site)
         lead = ref - q
-        lp, lr = np.linalg.norm(self._jp[:, :7] @ lead), np.linalg.norm(self._jr[:, :7] @ lead)
+        dp, dr = self._jp[:, :7] @ lead, self._jr[:, :7] @ lead
+        lp, lr = math.sqrt(dp @ dp), math.sqrt(dr @ dr)
         scale = min(1.0, c.max_lead_pos / max(lp, 1e-12), c.max_lead_rot / max(lr, 1e-12))
         if scale < 1:
             # Pull the command back and forget the part that was not executed.
@@ -137,7 +145,7 @@ class DrywallEnv:
             info["lead_capped"] = True
         info["max_lead_pos"] = max(info["max_lead_pos"], float(lp * scale))
         info["max_lead_rot"] = max(info["max_lead_rot"], float(lr * scale))
-        self.q_ref = np.clip(ref, self.m.jnt_range[:7, 0], self.m.jnt_range[:7, 1])
+        self.q_ref = np.minimum(np.maximum(ref, self.q_lo), self.q_hi)
 
         # Feed-forward: torque the motors need anyway to move at this speed and acceleration.
         # Without it they only produce torque by lagging behind the command.
@@ -162,6 +170,7 @@ class DrywallEnv:
                 continue
             pair = tuple(sorted((self.kind[con.geom1], self.kind[con.geom2])))
             totals[pair] = totals.get(pair, 0.0) + self._normal_force(k)
+        self.contacts_now = totals
         for pair, f in totals.items():
             info["contacts"][pair] = max(info["contacts"].get(pair, 0.0), f)
 

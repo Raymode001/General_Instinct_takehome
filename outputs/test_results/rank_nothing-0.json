@@ -1,0 +1,92 @@
+[
+ {
+  "seed": 2000,
+  "ending": "timeout",
+  "steps": 300,
+  "score": -3.1108312006370116,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": 0.0,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": 0.0,
+   "step": -3.1108312006370116,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2001,
+  "ending": "timeout",
+  "steps": 300,
+  "score": -3.146991159975225,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.036159959338218334,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": 0.0,
+   "step": -3.1108312006370116,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2002,
+  "ending": "timeout",
+  "steps": 300,
+  "score": -3.2666991635653746,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.15586796292836463,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": 0.0,
+   "step": -3.1108312006370116,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2003,
+  "ending": "timeout",
+  "steps": 300,
+  "score": -3.150430733408106,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.039599532771097005,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": 0.0,
+   "step": -3.1108312006370116,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2004,
+  "ending": "timeout",
+  "steps": 300,
+  "score": -3.2562986878954194,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.14546748725840858,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": 0.0,
+   "step": -3.1108312006370116,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ }
+]

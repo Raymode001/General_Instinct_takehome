@@ -2,11 +2,20 @@
 import numpy as np
 
 from .geometry import compose, inverse, mat_to_rotvec
-from .waypoints import approach_path, back_off, carry_path, interpolate
+from .waypoints import approach_path, back_off, carry_path, grab_pose, interpolate
 
 FINAL_SPEED = 0.003     # m/s, last 6 mm before the wall
 TOUCH_FORCE = 2.0       # N, stop pushing once the wall pushes back this hard
 FLUSH_GAP = 0.001       # m, and the whole back face is this close
+RULE_ATTACH_GAP = 0.004 # m, where TaskScript stops in front of the panel: just inside the 5 mm attach
+                        # rule. Still moving when the rule fires would press the panel into the rack.
+MAX_PUSH = 10.0         # N, stop advancing above this even if the panel is not flush
+
+
+def should_stop(env):
+    """End of the slow approach: touching and flush, or simply pushing too hard."""
+    force = env.wall_force()
+    return force > MAX_PUSH or (force >= TOUCH_FORCE and env.back_gap() <= FLUSH_GAP)
 
 
 class ScriptRun:
@@ -50,7 +59,7 @@ class ScriptRun:
             pose = env.command_pose()
             step = np.array([FINAL_SPEED * env.cfg.control_dt, 0, 0])
             for _ in range(60):
-                if not env.weld.active or (env.wall_force() >= TOUCH_FORCE and env.back_gap() <= FLUSH_GAP):
+                if not env.weld.active or should_stop(env):
                     break
                 pose = env.command_pose()[0] + step, goal[1]
                 self._step("final", pose)
@@ -97,3 +106,70 @@ class ScriptRun:
         r["success"] = bool(r["attached"] and not r["weld_broke"] and r["fixture_on"] and not bad
                             and wall_peak < 20 and dist <= 0.02 and ang <= np.deg2rad(5) and not env.weld.active)
         return r
+
+
+class EpisodeOver(Exception):
+    pass
+
+
+class TaskScript:
+    """The same path, driven through DrywallTask with 6 numbers. The task's rules attach and release.
+
+    It reads exact poses and wall force from the simulator, so it is a teacher, not a deployable policy.
+    """
+
+    def __init__(self, task, on_step=None):
+        self.t, self.s, self.on_step = task, task.sim, on_step
+
+    def act(self, action):
+        out = self.t.step(action)
+        if self.on_step:
+            self.on_step(out)
+        if out[2] or out[3]:
+            raise EpisodeOver
+        return out
+
+    def towards(self, pose):
+        rel = compose(inverse(self.s.command_pose()), pose)
+        return self.act(np.r_[rel[0], mat_to_rotvec(rel[1])] / self.t.scale)
+
+    def follow(self, path, until=lambda: False):
+        for _, wp, speed in path:
+            for pose in interpolate(self.s.command_pose(), wp, speed * self.s.cfg.control_dt, np.deg2rad(4)):
+                self.towards(pose)
+                if until():
+                    return
+
+    def hold(self, n=10**6):
+        for _ in range(n):
+            self.act(np.zeros(6))
+
+    def pick_and_carry(self):
+        s = self.s
+        g = grab_pose(s.cfg, s.panel_pose())
+        self.follow([("approach", back_off(g, 0.08), 0.2), ("approach", back_off(g, 0.02), 0.1),
+                     ("approach", back_off(g, RULE_ATTACH_GAP), 0.02)], until=lambda: s.weld.active)
+        self.hold(3)
+        path, self.goal = carry_path(s.cfg, s.command_pose(), compose(inverse(s.panel_pose()), s.tool_pose()))
+        self.follow(path)
+        self.hold(5)
+
+    def place(self):
+        s, step = self.s, np.array([FINAL_SPEED * self.s.cfg.control_dt, 0, 0])
+        for _ in range(60):
+            if s.fixture.active or should_stop(s):
+                break
+            self.towards((s.command_pose()[0] + step, self.goal[1]))
+        while not s.fixture.active:
+            self.hold(1)
+        self.follow([("retreat", back_off(s.command_pose(), 0.08), 0.05)])
+
+    def run(self):
+        """Runs until the episode ends, whatever the ending."""
+        try:
+            self.pick_and_carry()
+            self.place()
+            self.hold()
+        except EpisodeOver:
+            pass
+        return self.t.ending

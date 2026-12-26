@@ -1,15 +1,15 @@
-# Drywall placement, stage 1: the simulator
+# Drywall placement: simulator (stage 1) and task definition (stage 2)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
-No reward, expert or learning code yet. Reasons for the choices: [DECISIONS.md](DECISIONS.md).
+No learning code yet. Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
-## Run it (Windows, Python 3.11)
+## Run it (Windows, developed on Python 3.11.3)
 
 ```
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python scripts\reach_check.py     # can the arm do the whole path?
-.venv\Scripts\python -m pytest -n 4             # all tests
+.venv\Scripts\python -m pytest -n 6             # all tests, a few minutes
 .venv\Scripts\python scripts\report.py          # the numbers from that test run
 .venv\Scripts\python scripts\make_video.py      # outputs\test3_scripted_placement.mp4
 ```
@@ -26,16 +26,49 @@ py -3.11 -m venv .venv
 | `drywall_sim/weld.py` | The breakable attachment, also used for the wall fixture |
 | `drywall_sim/env.py` | `reset(seed)` and `step(action)`, motor commands, lead cap, attach and fixture rules |
 | `drywall_sim/waypoints.py` | The fixed path from rack to wall, pure geometry |
-| `drywall_sim/script.py` | Drives that path through `step()` and checks for collisions |
+| `drywall_sim/script.py` | Drives that path: `ScriptRun` for stage 1, `TaskScript` for the stage 2 task |
+| `drywall_sim/task.py` | The learning task: observation, 6-number action, attach/release rules, endings |
+| `drywall_sim/reward.py` | Turns raw measurements into reward parts and a total; re-scores saved data |
+| `drywall_sim/behaviours.py` | Good and bad behaviours used to check the reward |
 | `scripts/` | Reach check, video, results summary |
-| `tests/` | The four stage 1 tests, plus checks of the attach, fixture and cap rules |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules |
 
-## Action and observation
+## Simulator actions (stage 1)
 
 `step([dx, dy, dz, rx, ry, rz, grip])` runs 0.1 s (50 physics steps of 2 ms). Movements are in the
 tool's own axes, relative to the last commanded pose, and capped at 25 mm and 6 deg. `grip > 0.5` asks
-to attach; anything else releases. In the observation, `panel_*` and `target_*` are exact values that
-a real robot would have to estimate from cameras.
+to attach; anything else releases.
+Policies do not use this directly; they use `DrywallTask` below.
+
+## The task (stage 2)
+
+`obs, reward, terminated, truncated, info = DrywallTask().step(action)`, 6 numbers in [-1, 1], 10 times a second.
+
+**What the policy sees (31 numbers)**
+
+| Value | Size | How a real robot gets it |
+|---|---|---|
+| Tool pose relative to target | 9 | Joint sensors for the tool, a calibrated camera for the target |
+| Panel pose relative to tool | 9 | Camera before attaching; nearly constant afterwards |
+| Attached or not | 1 | Vacuum pressure sensor |
+| Commanded minus actual tool pose | 6 | The controller knows both |
+| Previous action | 6 | Known |
+
+Each pose is 3 position numbers (metres) and 6 rotation numbers (two columns of the rotation matrix).
+In the simulator these values are exact; on a robot the camera-based ones would be noisy.
+
+**What is only in `info`**
+
+| Value | On a real robot |
+|---|---|
+| Wall force, weld force and torque | Rough estimate from joint torques, or a wrist force sensor |
+| Touching the wall | Inferred from a jump in that force |
+| Largest gap to the wall | Rough estimate from a depth camera |
+| Which objects touch, exact contact forces, `clean` | Simulator only |
+
+**Endings** (`info["ending"]`): `success`, `timeout`, or a failure: `wall_force`, `weld_broken`, `robot_hit`, `dropped`.
+
+**Re-scoring saved data:** store `info["reward_raw"]` for every step, then call `reward.score(raw, RewardWeights(...))`.
 
 ## How the inverse kinematics (IK) works
 

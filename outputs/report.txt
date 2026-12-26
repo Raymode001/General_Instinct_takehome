@@ -1,0 +1,24 @@
+Test 1  100/100 resets ok | worst: overlap 0.21 mm (limit 0.5), moved 0.061 mm (1), turned 0.024 deg (0.5)
+Test 2  20/20 poses ok | worst: 0.11 mm (limit 5), 0.003 deg (2)
+Test 3  fixed start  1/1 | worst: wall 4.8 N (aim 10, limit 20), weld 11.1 N / 0.30 Nm (60 / 5), placed 0.37 mm / 0.001 deg off (20 / 5), lead 0.97 mm (cap 3), violations 0
+Test 3  random starts 20/20 | worst: wall 4.8 N (aim 10, limit 20), weld 11.1 N / 0.33 Nm (60 / 5), placed 0.38 mm / 0.001 deg off (20 / 5), lead 1.61 mm (cap 3), violations 0
+Test 4  force_away      limit 60 | held at 40 applied (weld 41.2) | broke=True at 60 applied (weld 60.5)
+Test 4  force_down      limit 60 | held at 40 applied (weld 49.9) | broke=True at 46 applied (weld 69.4)
+Test 4  force_sideways  limit 60 | held at 40 applied (weld 41.3) | broke=True at 60 applied (weld 60.5)
+Test 4  torque          limit 5 | held at 3 applied (weld 3.0) | broke=True at 5 applied (weld 5.0)
+Test 4  sudden pull     30 N: broke=False (weld 39.9), 100 N: broke=True (weld 75.4)
+Blocked tool: cap: impact 92 N, after 3 s 47 N, after 6 s 45 N; no_cap: impact 369 N, after 3 s 178 N, after 6 s 68 N
+
+Stage 2, discounted score (discount 0.995), 10 starts each
+  success         41.64 to   44.97 | hand   40 | success     183 steps | mean parts: progress 4.09, success 42.39, failure 0.00, step -2.31, force 0.00, jerk -0.03
+  hover           -1.22 to   -0.98 | hand   -1 | timeout     300 steps | mean parts: progress 2.04, success 0.00, failure 0.00, step -3.11, force 0.00, jerk -0.03
+  hover_wobble    -1.58 to   -1.31 | hand    - | timeout     300 steps | mean parts: progress 1.87, success 0.00, failure 0.00, step -3.11, force 0.00, jerk -0.21
+  nothing         -3.30 to   -3.11 | hand   -3 | timeout     300 steps | mean parts: progress -0.09, success 0.00, failure 0.00, step -3.11, force 0.00, jerk 0.00
+  hit_wall       -17.67 to  -16.63 | hand  -13 | wall_force  145 steps | mean parts: progress -0.12, success 0.00, failure -12.82, step -1.96, force -2.44, jerk -0.03
+  drop_carried   -19.82 to  -19.59 | hand  -20 | weld_broken  61 steps | mean parts: progress -0.12, success 0.00, failure -18.51, step -1.05, force 0.00, jerk -0.02
+  fail_early     -23.36 to  -23.12 | hand  -25 | robot_hit    20 steps | mean parts: progress -0.12, success 0.00, failure -22.73, step -0.38, force 0.00, jerk -0.01
+  knock_off      -25.16 to  -24.91 | hand    - | dropped       2 steps | mean parts: progress -0.12, success 0.00, failure -24.88, step -0.04, force 0.00, jerk 0.00
+  worst success 41.64 vs best of everything else -0.98 -> OK
+Script: success 100/100 -> OK; clean success 100/100; arm touched panel in 0
+  tool-to-panel distance when attached: min 4.21, median 4.26, max 4.29 mm (rule 5); angle max 0.05 deg (rule 5)
+  worst: wall 5.2 N, weld 11.3 N, placed 0.38 mm off, 184 steps

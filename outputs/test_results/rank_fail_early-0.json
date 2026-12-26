@@ -1,0 +1,92 @@
+[
+ {
+  "seed": 2000,
+  "ending": "robot_hit",
+  "steps": 20,
+  "score": -23.12046461846478,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": 0.0,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -22.728906539563255,
+   "step": -0.3815580789015296,
+   "force": 0.0,
+   "jerk": -0.01
+  }
+ },
+ {
+  "seed": 2001,
+  "ending": "robot_hit",
+  "steps": 20,
+  "score": -23.16708994433419,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.046625325869406486,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -22.728906539563255,
+   "step": -0.3815580789015296,
+   "force": 0.0,
+   "jerk": -0.01
+  }
+ },
+ {
+  "seed": 2002,
+  "ending": "robot_hit",
+  "steps": 20,
+  "score": -23.320955030229463,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.2004904117646893,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -22.728906539563255,
+   "step": -0.3815580789015296,
+   "force": 0.0,
+   "jerk": -0.01
+  }
+ },
+ {
+  "seed": 2003,
+  "ending": "robot_hit",
+  "steps": 20,
+  "score": -23.171418475527314,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.05095385706253075,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -22.728906539563255,
+   "step": -0.3815580789015296,
+   "force": 0.0,
+   "jerk": -0.01
+  }
+ },
+ {
+  "seed": 2004,
+  "ending": "robot_hit",
+  "steps": 20,
+  "score": -23.30754620729442,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.18708158882962955,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -22.728906539563255,
+   "step": -0.3815580789015296,
+   "force": 0.0,
+   "jerk": -0.01
+  }
+ }
+]

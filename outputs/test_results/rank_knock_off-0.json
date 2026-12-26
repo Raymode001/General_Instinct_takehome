@@ -1,0 +1,92 @@
+[
+ {
+  "seed": 2000,
+  "ending": "dropped",
+  "steps": 2,
+  "score": -24.9149,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": 0.0,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -24.875,
+   "step": -0.039900000000000005,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2001,
+  "ending": "dropped",
+  "steps": 2,
+  "score": -24.961525325869406,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.046625325869406486,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -24.875,
+   "step": -0.039900000000000005,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2002,
+  "ending": "dropped",
+  "steps": 2,
+  "score": -25.11539041176469,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.2004904117646893,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -24.875,
+   "step": -0.039900000000000005,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2003,
+  "ending": "dropped",
+  "steps": 2,
+  "score": -24.96585385706253,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.05095385706253075,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -24.875,
+   "step": -0.039900000000000005,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ },
+ {
+  "seed": 2004,
+  "ending": "dropped",
+  "steps": 2,
+  "score": -25.10198158882963,
+  "peak_wall": 0.0,
+  "parts": {
+   "reach": -0.18708158882962955,
+   "attached": 0.0,
+   "carry": 0.0,
+   "fine": 0.0,
+   "success": 0.0,
+   "failure": -24.875,
+   "step": -0.039900000000000005,
+   "force": 0.0,
+   "jerk": 0.0
+  }
+ }
+]

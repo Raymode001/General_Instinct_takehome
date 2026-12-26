@@ -61,3 +61,44 @@ class Config:
     fixture_gap: float = 0.003
 
     settle_time: float = 0.5        # physics run inside reset()
+
+
+@dataclass
+class TaskConfig:
+    """Stage 2: the rules and endings of the task."""
+    max_steps: int = 300                    # 30 s
+    # Rule that attaches for the policy. Tighter than the weld's own 10 mm / 10 deg limit.
+    rule_attach_dist: float = 0.005
+    rule_attach_angle: float = np.deg2rad(5)
+    release_hold: float = 0.3               # s the release conditions must hold in a row
+    wall_force_limit: float = 20.0          # N, ends the episode
+    # Success: the fixture-held panel stays this still for this long.
+    still_time: float = 1.0
+    still_dist: float = 0.001
+    still_angle: float = np.deg2rad(0.5)
+    # Dropped: the unattached panel sinks or tips this far from its start, or lands on the floor.
+    drop_height: float = 0.05
+    drop_tilt: float = np.deg2rad(30)
+    # Progress: how distances become 0..1 scores. Turning counts as 0.2 m per radian.
+    turn_as_metres: float = 0.2
+    reach_range: float = 0.6
+    carry_range: float = 1.2
+    fine_range: float = 0.05
+    soft_wall_force: float = 10.0           # N, penalized above this
+
+
+@dataclass
+class RewardWeights:
+    """Change these freely: saved raw parts can be re-scored with reward.score()."""
+    discount: float = 0.995
+    # progress score, 10 in total
+    reach: float = 2.0
+    attached: float = 1.0
+    carry: float = 5.0
+    fine: float = 2.0
+    # the rest
+    success: float = 100.0
+    failure: float = -25.0
+    step: float = -0.02
+    force: float = -0.05                    # per N above soft_wall_force
+    jerk: float = -0.01                     # per squared change in the +/-1 action

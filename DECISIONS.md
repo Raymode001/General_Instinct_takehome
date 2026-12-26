@@ -34,3 +34,31 @@ Each entry: what was decided, and why. "User" marks decisions made or approved b
   before levelling off at about 45 N (369 N peak without the cap). That is above both the 60 N weld limit and the
   20 N wall-force limit. The script avoids this only by approaching at 3 mm/s (4.8 N peak); nothing in `step()`
   enforces a slow approach, so a learned policy could still hit the wall hard.
+
+# Stage 2 decisions
+
+| # | Decision | Reason |
+|---|---|---|
+| 19 | (User) Wall force is checked every 2 ms; above 20 N the episode ends as a failure. The script also stops advancing above 10 N | Stage 1 only scored the force afterwards. The stop ends the episode after the limit is passed; it cannot prevent the impact itself (a full-speed hit still peaks near 100 N). |
+| 20 | (User) The policy controls 6 numbers, each in [-1, 1] (full scale: 25 mm, 6 deg, in the tool's axes). Fixed rules attach and release | Attach and release timing is easy to write as a rule and hard to learn. The deltas map onto a Cartesian pose controller. |
+| 21 | (User) Attach rule: within 5 mm and 5 deg, in `config.py`. The weld's own limit stays 10 mm / 10 deg | Attaching at the first allowed moment would otherwise leave a 10 mm gap. |
+| 22 | (User) Release rule: within 20 mm / 5 deg, touching, and no more than 3 mm from the wall anywhere, for 0.3 s in a row | Otherwise it would let go at the first valid touch, however poorly placed. |
+| 23 | Observation: 31 numbers; the previous action is included. Wall force and exact gaps are only in `info` | The jerk penalty depends on the previous action, so the policy must see it. Wall force is only roughly measurable on a real arm. |
+| 24 | (User) Endings: success, `timeout` (30 s, reported as truncated, not as a failure), and four failures: `wall_force`, `weld_broken`, `robot_hit` (rack, wall, floor or itself), `dropped` | The release rule only lets go into the fixture, so a carried panel can only fall by breaking the weld. `dropped` therefore means knocked off the rack: on the floor, 5 cm lower, or tipped 30 deg. |
+| 25 | (User) Panel brushing the rack after lift-off, or touching the wall off target, does not end the episode. It makes a success "not clean"; both rates are reported | Keeps the ending rules simple without hiding sloppy runs. |
+| 26 | (User) Reward numbers in `RewardWeights` | See the measured scores in `outputs/report.txt`. |
+| 27 | Progress pays "0.995 x new score - old score", and a failure resets the score to 0 | Over an episode this adds up to the final score only, so moving back and forth cannot farm reward. |
+| 28 | (User) Every reward part is returned separately, weighted (`reward_parts`) and raw (`reward_raw`) | Saving the raw values is enough to re-score old data with new weights, including the discount (`reward.score`). It cannot change the endings, which are fixed when the data is collected. |
+| 29 | The script comes to rest 4 mm from the panel instead of driving to 1.5 mm | The rule attaches as soon as the tool is within 5 mm. At 20 mm/s the leftover motion pressed the panel into the rack and broke the weld every time. The approach was fixed, not the weld limit. |
+
+## Known limitations (stage 2)
+
+- **Attaching while moving is punishing.** A learned policy can break the weld just by not slowing down in the last
+  5 mm (item 29). This is realistic for a rigid tool; a real suction cup is softer.
+- **The script always attaches about 4.3 mm from the panel**, because the rule fires before the tool gets closer. A
+  real suction cup would have to touch.
+- **The rules use exact simulator values.** On a real robot, "touching" and "flush" would come from estimates.
+- **The script is a teacher, not a baseline.** It reads exact poses and wall force; its 100/100 says the task is
+  solvable from every start, not that a policy will manage it.
+- **Trying is only worth it above roughly a 25 % chance of success**, compared with doing nothing, if failures look
+  like hitting the wall or losing the panel.
