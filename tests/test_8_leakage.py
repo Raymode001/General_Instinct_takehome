@@ -1,5 +1,6 @@
 """Standing data leakage checks."""
 import ast
+import inspect
 import itertools
 import json
 from pathlib import Path
@@ -8,13 +9,14 @@ import numpy as np
 import pytest
 
 from drywall_sim import seeds
-from drywall_sim.config import Config
+from drywall_sim.config import Config, RewardWeights
 from drywall_sim.env import DrywallEnv
+from drywall_sim.reward import RAW_KEYS, score
 from drywall_sim.task import DrywallTask
 from drywall_sim.umi_convert import convert
-from drywall_sim.umi_data import DATA, load_bc_runs
+from drywall_sim.umi_data import BC_METHOD, DATA, METHODS, load_all_runs, load_bc_runs
 from drywall_sim.umi_record import HumanEffects, capture, make_recording
-from drywall_sim.umi_replay import RobotSheet
+from drywall_sim.umi_replay import RobotSheet, next_action, replay
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,7 +52,7 @@ def test_only_the_final_script_unlocks(monkeypatch):
 def test_saved_files_stay_in_their_group():
     """Every saved recording and replay sits in the folder of its seed's group; reserved seeds never appear."""
     found = {}
-    for p in [*DATA.glob("umi/*/*/recording.npz"), *DATA.glob("replays/*/*.npz")]:
+    for p in [*DATA.glob("umi/*/*/recording.npz"), *DATA.glob("replays/*/*/*.npz")]:
         group, seed = (p.parts[-3], int(p.parts[-2])) if p.name == "recording.npz" else (p.parts[-2], int(p.stem))
         assert seeds.group_of(seed) == group, p
         found.setdefault(seed, set()).add(group)
@@ -62,9 +64,21 @@ def test_bc_data_excludes_high_error_bad_and_failed_runs():
     runs = load_bc_runs()
     got = [int(r["seed"]) for r in runs]
     assert len(got) == len(set(got)) and set(got) <= set(seeds.GROUPS["recordings"])
-    rows = json.loads((ROOT / "outputs/stage4_recordings.json").read_text())
-    assert set(got) == {r["seed"] for r in rows if r["corrected"].get("ending") == "success"}
-    assert all(str(r["ending"]) == "success" for r in runs)
+    rows = json.loads((ROOT / f"outputs/stage4_replay_{BC_METHOD}.json").read_text())["recordings"]
+    assert set(got) == {r["seed"] for r in rows if r.get("ending") == "success"}
+    assert all(str(r["ending"]) == "success" and str(r["method"]) == BC_METHOD for r in runs)
+
+
+def test_failed_replays_are_kept_with_rewards():
+    """Stage 6 needs the failures. Saved rewards must equal the saved raw parts, re-scored."""
+    runs = load_all_runs()
+    for method in METHODS:
+        mine = [r for r in runs if str(r["method"]) == method]
+        assert len(mine) == 100 and any(not r["success"] for r in mine), method
+    for r in runs[::7]:
+        raw = {k: r[f"raw_{k}"] for k in RAW_KEYS}
+        again = [score({k: v[i] for k, v in raw.items()}, RewardWeights())[0] for i in range(len(r["reward"]))]
+        assert np.allclose(again, r["reward"]) and len(r["actions"]) == len(r["reward"]) == len(r["obs"]) - 1
 
 
 # ---------------------------------------------------------------- the converter never sees the truth
@@ -81,11 +95,12 @@ def test_converter_imports_nothing_that_knows_the_scene():
     assert used == {"numpy", "dataclasses", "geometry", "umi_layout"}
 
 
-def test_converter_works_with_the_truth_removed(shaky, monkeypatch):
+@pytest.mark.parametrize("steady", (False, True))
+def test_converter_works_with_the_truth_removed(steady, shaky, monkeypatch):
     """All functions that return a true pose raise, and the robot comes from a scene with the wall, rack and
     target elsewhere. The converter must not notice."""
     _, rec = shaky
-    normal = convert(rec, RobotSheet(DrywallEnv()))
+    normal = convert(rec, RobotSheet(DrywallEnv()), steady_contacts=steady)
     moved = RobotSheet(DrywallEnv(Config(wall_x=1.5, target_z=1.0, rack_distance=1.4, shelf_z=0.1)))
 
     def forbidden(*a, **k):
@@ -94,7 +109,7 @@ def test_converter_works_with_the_truth_removed(shaky, monkeypatch):
         monkeypatch.setattr(DrywallEnv, name, forbidden)
     for name in ("target_pose", "panel_on_rack", "rack_pose"):
         monkeypatch.setattr(f"drywall_sim.scene.{name}", forbidden)
-    assert np.array_equal(convert(rec, moved).actions, normal.actions)
+    assert np.array_equal(convert(rec, moved, steady_contacts=steady).actions, normal.actions)
 
 
 def test_converter_follows_the_readings_not_the_truth(shaky):
@@ -113,3 +128,35 @@ def test_converter_follows_the_readings_not_the_truth(shaky):
     after = convert(rec, robot).poses[-1][0]
     rec.marker_in_robot = (p, R)
     assert np.allclose(after - before, [0.005, 0, 0], atol=1e-3)
+
+
+def test_replay_actions_use_only_robot_values(shaky):
+    """The action rule gets the commanded pose, the plan and the step limits. The replay loop hands it
+    nothing else: moving the true panel and target changes no action while the arm is in free air."""
+    assert list(inspect.signature(next_action).parameters) == ["command", "planned", "scale"]
+    c = convert(shaky[1], RobotSheet(DrywallEnv()), steady_contacts=True)
+
+    class Enough(Exception):
+        pass
+
+    def first_actions(move):
+        task, sent = DrywallTask(), []
+        reset, step = task.reset, task.step
+        task._panel_fell = lambda now: False          # the moved panel falls to the floor; keep going
+
+        def moved_reset(seed):
+            obs = reset(seed)
+            task.sim.target = (task.sim.target[0] + move, task.sim.target[1])
+            task.sim.d.qpos[task.sim.pj + 1] -= move
+            return obs
+
+        def spy(a):
+            sent.append(a.copy())
+            if len(sent) == 15:
+                raise Enough
+            return step(a)
+        task.reset, task.step = moved_reset, spy
+        with pytest.raises(Enough):
+            replay(task, 9000, c)
+        return np.array(sent)
+    assert np.array_equal(first_actions(0.0), first_actions(0.3))

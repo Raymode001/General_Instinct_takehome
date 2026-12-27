@@ -1,61 +1,79 @@
-
-=== recordings: 100 recordings
-  accepted 100 | rejected 0 | script failed 0
-  replay, contact correction ON : success 35/100, clean 35
-       35  success
-       30  attached, then weld_broken
-       18  attached, never released: panel not flush for 0.3 s
-       16  pressed the wall above 20 N
-        1  never attached
-  replay, contact correction OFF: success 8/100, clean 8
+=== 100 recordings
+  no contact correction, moves played as they are: success 8/100, clean 8
        47  never attached
        20  attached, never released: panel not flush for 0.3 s
        19  attached, then weld_broken
         8  success
         6  pressed the wall above 20 N
-  contact correction at attach: median 3.20, largest 7.08 mm | median 0.51, largest 0.99 deg
-  contact correction at wall:   median 0.85, largest 3.40 mm | median 0.29, largest 0.59 deg
-  smoothing moved the path, whole recording: median 0.60, largest 3.34 mm
-  smoothing, last 20 mm before attach: typical 0.62, largest per recording: median 1.18, largest 2.77 mm
-  smoothing, last 20 mm before wall:   typical 0.59, largest per recording: median 1.37, largest 2.64 mm
-  slowed down: 184 of 18991 steps, in 20/100 recordings
-  attach: rule acts +0.1 s after the person's signal (range -0.1 to +0.3)
-  release: rule acts -0.4 s after the person's signal (range -1.8 to +0.2)
-  successes: wall force median 8.77, largest 19.09 N | placed median 2.15, largest 17.69 mm
-
-=== recordings_bad: 20 recordings
-  accepted 0 | rejected 20 | script failed 0
-    seed 10100: tracking_lost - no tracking for 0.95 s (limit 0.5 s) RIGHT
-    seed 10101: out_of_reach - at 1.7 s a joint would need 2.5x its top speed RIGHT
-    seed 10102: tracking_lost - no tracking for 1.38 s (limit 0.5 s) RIGHT
-    seed 10103: out_of_reach - at 2.2 s a joint would need 3.6x its top speed RIGHT
-    seed 10104: tracking_lost - no tracking for 2.00 s (limit 0.5 s) RIGHT
-    seed 10105: out_of_reach - at 1.4 s a joint would need 1.0x its top speed RIGHT
-    seed 10106: tracking_lost - no tracking for 2.00 s (limit 0.5 s) RIGHT
-    seed 10107: out_of_reach - at 1.5 s a joint would need 1.4x its top speed RIGHT
-    seed 10108: tracking_lost - no tracking for 1.28 s (limit 0.5 s) RIGHT
-    seed 10109: out_of_reach - at 1.6 s a joint would need 1.2x its top speed RIGHT
-    seed 10110: tracking_lost - no tracking for 1.68 s (limit 0.5 s) RIGHT
-    seed 10111: out_of_reach - at 1.1 s a joint would need 1.1x its top speed RIGHT
-    seed 10112: tracking_lost - no tracking for 1.43 s (limit 0.5 s) RIGHT
-    seed 10113: out_of_reach - at 1.7 s a joint would need 1.2x its top speed RIGHT
-    seed 10114: tracking_lost - no tracking for 1.98 s (limit 0.5 s) RIGHT
-    seed 10115: out_of_reach - at 1.5 s a joint would need 1.0x its top speed RIGHT
-    seed 10116: tracking_lost - no tracking for 0.92 s (limit 0.5 s) RIGHT
-    seed 10117: out_of_reach - at 3.2 s the arm stays 6 mm / 1.7 deg short RIGHT
-    seed 10118: tracking_lost - no tracking for 1.08 s (limit 0.5 s) RIGHT
-    seed 10119: out_of_reach - at 2.7 s the arm stays 4 mm / 0.9 deg short RIGHT
-
-=== recordings_high_error: 20 recordings
-  accepted 20 | rejected 0 | script failed 0
-  replay, contact correction ON : success 0/20, clean 0
-       20  attached, then weld_broken
-  replay, contact correction OFF: success 0/20, clean 0
+  contact correction, moves played as they are: success 35/100, clean 35
+       35  success
+       30  attached, then weld_broken
+       18  attached, never released: panel not flush for 0.3 s
+       16  pressed the wall above 20 N
+        1  never attached
+  contact correction, lost movement recovered: success 39/100, clean 39
+       39  success
+       33  attached, then weld_broken
+       14  attached, never released: panel not flush for 0.3 s
+       13  pressed the wall above 20 N
+        1  never attached
+  the same plus option A, steady contacts: success 78/100, clean 78
+       78  success
+       10  attached, never released: panel not flush for 0.3 s
+       10  pressed the wall above 20 N
+        2  attached, then weld_broken
+=== 20 high-error recordings (report only)
+  no contact correction, moves played as they are: success 0/20, clean 0
        11  attached, then weld_broken
         9  never attached
-  contact correction at attach: median 5.38, largest 10.04 mm | median 3.23, largest 5.68 deg
-  contact correction at wall:   median 2.87, largest 10.76 mm | median 1.82, largest 5.19 deg
-  smoothing moved the path, whole recording: median 0.57, largest 2.70 mm
-  smoothing, last 20 mm before attach: typical 0.51, largest per recording: median 1.09, largest 1.95 mm
-  smoothing, last 20 mm before wall:   typical 0.54, largest per recording: median 1.13, largest 2.14 mm
-  slowed down: 52 of 3613 steps, in 7/20 recordings
+  contact correction, moves played as they are: success 0/20, clean 0
+       20  attached, then weld_broken
+  contact correction, lost movement recovered: success 0/20, clean 0
+       20  attached, then weld_broken
+  the same plus option A, steady contacts: success 3/20, clean 3
+       16  attached, then weld_broken
+        3  success
+        1  pressed the wall above 20 N
+
+=== 100 recordings, change from one method to the next (same seeds)
+  blind -> recover: gained 5, lost 1
+  recover -> recover_steady: gained 44, lost 5
+  blind -> recover_steady: gained 45, lost 2
+
+=== 20 bad recordings
+  uncorrected: rejected for the right reason 20/20
+  blind: rejected for the right reason 20/20
+  recover: rejected for the right reason 20/20
+  recover_steady: rejected for the right reason 20/20
+    seed 10100: tracking_lost - no tracking for 0.95 s (limit 0.5 s)
+    seed 10101: out_of_reach - at 1.7 s a joint would need 2.5x its top speed
+    seed 10102: tracking_lost - no tracking for 1.38 s (limit 0.5 s)
+    seed 10103: out_of_reach - at 2.2 s a joint would need 3.6x its top speed
+    seed 10104: tracking_lost - no tracking for 2.00 s (limit 0.5 s)
+    seed 10105: out_of_reach - at 1.4 s a joint would need 1.0x its top speed
+    seed 10106: tracking_lost - no tracking for 2.00 s (limit 0.5 s)
+    seed 10107: out_of_reach - at 1.5 s a joint would need 1.4x its top speed
+    seed 10108: tracking_lost - no tracking for 1.28 s (limit 0.5 s)
+    seed 10109: out_of_reach - at 1.6 s a joint would need 1.2x its top speed
+    seed 10110: tracking_lost - no tracking for 1.68 s (limit 0.5 s)
+    seed 10111: out_of_reach - at 1.1 s a joint would need 1.1x its top speed
+    seed 10112: tracking_lost - no tracking for 1.43 s (limit 0.5 s)
+    seed 10113: out_of_reach - at 1.7 s a joint would need 1.2x its top speed
+    seed 10114: tracking_lost - no tracking for 1.98 s (limit 0.5 s)
+    seed 10115: out_of_reach - at 1.5 s a joint would need 1.0x its top speed
+    seed 10116: tracking_lost - no tracking for 0.92 s (limit 0.5 s)
+    seed 10117: out_of_reach - at 3.2 s the arm stays 6 mm / 1.7 deg short
+    seed 10118: tracking_lost - no tracking for 1.08 s (limit 0.5 s)
+    seed 10119: out_of_reach - at 2.7 s the arm stays 4 mm / 0.9 deg short
+
+=== path changes, final method (100 accepted, rejected: [])
+  contact correction at attach: median 3.20, largest 7.08 mm | median 0.51, largest 0.99 deg
+  contact correction at wall:   median 0.85, largest 3.40 mm | median 0.29, largest 0.59 deg
+  smoothing, last 20 mm before attach, largest per recording: median 1.18, largest 2.77 mm
+  smoothing, last 20 mm before wall, largest per recording:   median 1.37, largest 2.64 mm
+  steady contacts moved the path at most: median 11.25, largest 14.30 mm (mostly timing along the way to the wall)
+  hold while attaching: median 0.68, largest 2.50 s | approach speed over the last 20 mm: median 6.78, largest 12.34 mm/s
+  slowed down: 184 of 18991 steps, in 20/100 recordings
+  attach: rule acts -0.2 s after the person's signal (range -0.5 to +0.1)
+  release: rule acts -0.3 s after the person's signal (range -0.9 to +0.1)
+  successes: wall force median 8.57, largest 19.78 N | placed median 1.87, largest 6.22 mm

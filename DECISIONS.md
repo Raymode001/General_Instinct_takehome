@@ -102,27 +102,56 @@ The measured task is light cup handling, not carrying a 1 kg panel.
 | 37 | Simulator fix: IK in `step()` now settles to 0.0001 mm, and its pull towards the rest posture acts only in the first rounds | Leftover errors added up to 3 mm over 180 relative moves. The self-correcting script hid it; blind replay exposed it. All stage 1 and 2 tests were repeated and pass. |
 | 38 | (User) High-error recordings never enter BC data (`umi_data.load_bc_runs`) | They are a report-only check at the tracking error the UMI paper reports. |
 
-### Open problem: 35 of 100 replays succeed, below the required 50
+### Replay: from 35 to 78 of 100
 
-Work stopped here, as agreed. No effect size was changed and no extra recordings were made. See
-`outputs/stage4_report.txt` and `outputs/stage4_diagnosis.txt`.
+First version: 35 of 100 replays succeeded, below the required 50, so work stopped. The same 100 recordings were then
+replayed with each fix added in turn. Effect sizes, limits and seeds are unchanged.
 
-- 30 broke the weld, 18 were never flush long enough to be released, 16 pushed the wall above 20 N, 1 never attached.
-- Removing one error source at a time (40 recordings; diagnosis only): all effects 11, no reading error 19,
-  no sway 35, neither 38 successes.
-- Mechanism: sway (1.5 mm, 0.4 deg, an estimate) survives smoothing, because it is as slow as intended motion. While
-  the panel touches the rack or wall the replay copies it blindly, and the stiff arm turns it into force and torque.
-  At the wall the usable window is only about 1.4 mm.
-- The fake is unrealistic here: a real hand could not sway into a rack or wall it is touching.
-- An earlier run, before the final IK tolerance, gave 34 of 100. Its shake was a different random draw, because
-  run lengths changed slightly.
+| Method (`umi_data.METHODS`) | Success | Weld broken | Never released | Wall over 20 N | Never attached |
+|---|---|---|---|---|---|
+| `blind`: relative moves played as they are | 35 | 30 | 18 | 16 | 1 |
+| `recover`: lost movement recovered (decision 39) | 39 | 33 | 14 | 13 | 1 |
+| `recover_steady`: plus steady contacts (decision 40) | **78** | 2 | 10 | 10 | 0 |
+
+`blind` without contact correction: 8.
+
+| # | Decision | Reason |
+|---|---|---|
+| 39 | (User) Each replay action goes from the robot's own commanded pose to the next planned pose, inside the same action limits and lead cap | The lead cap discarded movement and a blind replay never got it back. Uses joint commands only. |
+| 40 | (User, "option A") The converter holds still while attaching, moves in a straight line at constant speed over the last 20 mm to the wall, and rests there for 0.5 s before the release | Slow sway looks like intended motion. Uses only the recording. 0.5 s = the 0.3 s release rule + 0.2 s to come to rest. Debugged on test seeds 9000-9009, then run once on the 100. |
+| 41 | BC trains on `recover_steady` only, and on the actions actually sent | One method, so no recording appears twice. |
+| 42 | (User) All replays of every method are kept with per-step rewards for stage 6 (`umi_data.load_all_runs`); BC cannot load failures | The same seed appears once per method: split by seed. |
+
+**What the gap check found** (`outputs/stage4_gap_check_*.txt`)
+
+- In replay 10000 the commanded tool ended 45 mm away from the plan, 42 mm of it downwards. Sway pressed the panel onto
+  the rack (about 27 N), it stuck, and for 0.7 s the lead cap discarded 6-7 mm of lift per step. When the cap acts, it
+  resets the command to the smoothed one, which trails behind, so the movement still waiting in the smoothing is lost.
+- Nothing else discarded movement: joint speed limits and IK lost 0.00 mm.
+- It was not the main cause: 12 of 100 runs had a gap over 1 mm before the wall. 2 of those 12 succeeded, against 33 of
+  the other 88. A large gap mostly means failure, but 55 of the 65 failures had none.
+- With the final method the largest gap is 5 mm, in one run, and it is gone before the wall.
+
+**What still fails (22)**
+
+- 20 at the wall. Mostly the 1 mm marker reading error, which steadiness cannot fix: it shifts where the converter believes
+  the wall is. All 10 "over 20 N" runs aimed 1.4 mm or more into the wall; the "never released" runs typically aimed 0.8 mm
+  short of it. Usable is 0 to 1.4 mm. (Compared with the true wall for diagnosis only.) "Never released" runs then pull the
+  panel off again when the recorded retreat begins.
+- 2 on the rack, within one step of attaching. In 10000 the weld saw 65 N in the step it attached.
+
+**Cost of steady contacts:** the timing of the last 20 mm no longer follows the person. A clean path is up to 10.5 mm away
+from the original at the same moment, but within 0.96 mm when timing is ignored. The 1 mm test still checks the conversion
+without steady contacts and is unchanged; steady contacts have their own test.
+
+`outputs/stage4_diagnosis.txt` (removing one error source at a time) was made with the first version, `blind`.
 
 ### Known limitations (stage 4)
 
 - The policy receives exact tool, panel and target positions, which a real robot would not have.
 - Commanded-minus-actual tool pose, exact panel and target poses, forces, gaps and joint angles cannot come from a real
   UMI recording. Here they come from the replay.
-- At the UMI paper's tracking error (6.1 mm, 3.5 deg) 0 of 20 replays succeed.
+- At the UMI paper's tracking error (6.1 mm, 3.5 deg) 3 of 20 replays succeed.
 - In the pictures the drawn tool follows the script while the camera shakes, so they differ by 1-2 mm. Pictures of
   out-of-reach recordings show the normal scene.
 - The recordings inherit the script's stop before attaching. Real UMI users were still moving at about 5 cm/s.
@@ -136,4 +165,6 @@ Work stopped here, as agreed. No effect size was changed and no extra recordings
 | Splits are by whole run; every version of a run stays in its group | One file per run, in the folder of its seed's group |
 | Normalization uses training data only | To be checked in the training stage; nothing is computed yet |
 | Models and settings are chosen on validation starts only | To be checked in the training stage |
-| The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved |
+| The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved, with and without steady contacts |
+| Replay actions use only the plan, the robot's commanded pose and the step limits | Tested by moving the true panel and target: same actions |
+| Several replays of one recording never end up on both sides of a split | BC loads one method only; `load_all_runs` must be split by seed (to be checked in stage 6) |

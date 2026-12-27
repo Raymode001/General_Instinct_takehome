@@ -6,11 +6,11 @@ import pytest
 
 from drywall_sim.config import Config
 from drywall_sim.env import DrywallEnv
-from drywall_sim.geometry import angle, mat_to_quat, quat_to_mat
+from drywall_sim.geometry import angle, compose, rotvec_to_mat, mat_to_quat, quat_to_mat
 from drywall_sim.seeds import GROUPS
-from drywall_sim.umi_convert import Rejected, _limit_steps, chain, convert, relative_actions, smooth
+from drywall_sim.umi_convert import SETTLE, SIGNAL_DELAY, Rejected, _limit_steps, chain, convert, relative_actions, smooth
 from drywall_sim.umi_record import HumanEffects, capture, make_recording
-from drywall_sim.umi_replay import RobotSheet
+from drywall_sim.umi_replay import RobotSheet, next_action
 
 
 @pytest.mark.parametrize("half", (0, 1))
@@ -73,3 +73,37 @@ def test_smoothing_removes_tremor_and_keeps_slow_motion():
     q = np.tile(mat_to_quat(np.eye(3)), (len(t), 1))
     size = lambda f: np.abs(smooth(np.column_stack([np.sin(2 * np.pi * f * t)] * 3), q, 1 / 60)[0][120:-120]).max()
     assert size(0.5) > 0.99 and size(6) < 0.12 and size(8) < 0.02
+
+
+def test_lost_movement_is_recovered():
+    """Throw away part of the command, as the lead cap does: aiming at the plan must return to it within the limits."""
+    scale = np.r_[[0.025] * 3, [np.deg2rad(6)] * 3]
+    pose = lambda k: (np.array([0.006 * k, 0.002 * k, 0]), rotvec_to_mat(np.array([0, 0, 0.004 * k])))
+    now = pose(0)
+    for k in range(40):
+        a = next_action(now, pose(k + 1), scale)
+        assert np.linalg.norm(a[:3]) <= 1 + 1e-9 and np.linalg.norm(a[3:]) <= 1 + 1e-9
+        share = 0.0 if 10 <= k < 17 else 1.0           # 7 steps lost, about 44 mm
+        now = compose(now, (a[:3] * scale[:3] * share, rotvec_to_mat(a[3:] * scale[3:] * share)))
+    assert np.linalg.norm(now[0] - pose(40)[0]) < 1e-9 and angle(now[1], pose(40)[1]) < 1e-7
+
+
+def test_steady_contacts_hold_still_and_go_straight():
+    truth, robot = capture(9002), RobotSheet(DrywallEnv())
+    rec, _, _ = make_recording(truth, Config(), HumanEffects())
+    plain, c = convert(rec, robot), convert(rec, robot, steady_contacts=True)
+    t, p = c.source_time, np.array([x[0] for x in c.poses])
+    ta, tr = rec.attach_signal - SIGNAL_DELAY, rec.release_signal - SIGNAL_DELAY
+    held = p[(t >= ta) & (t <= ta + 0.2)]
+    assert np.ptp(held, axis=0).max() < 1e-4
+    arrive = tr - SETTLE
+    start = arrive - c.stats["wall_approach_s"]
+    line = p[(t > start + 0.1) & (t < arrive)]
+    speed = np.linalg.norm(np.diff(line, axis=0), axis=1) / 0.1
+    assert np.ptp(speed) < 1e-3                       # constant speed ...
+    d = (line[-1] - line[0]) / np.linalg.norm(line[-1] - line[0])
+    off = (line - line[0]) - ((line - line[0]) @ d)[:, None] * d
+    assert np.linalg.norm(off, axis=1).max() < 2e-4   # ... along a straight line
+    assert np.ptp(p[(t >= arrive) & (t <= tr)], axis=0).max() < 1e-4
+    far = (t > ta + 3) & (t < start - 0.2)            # the free carry is untouched
+    assert np.allclose(p[far], np.array([x[0] for x in plain.poses])[far], atol=1e-9)

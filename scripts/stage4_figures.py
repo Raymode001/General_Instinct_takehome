@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from drywall_sim.geometry import compose, inverse, mat_to_quat, quat_to_mat
 from drywall_sim.task import DrywallTask
 from drywall_sim.umi_convert import SIGNAL_DELAY, convert
-from drywall_sim.umi_data import load_recording
+from drywall_sim.umi_data import BC_METHOD, METHODS, load_recording
 from drywall_sim.umi_layout import TOOL_TO_CAMERA
 from drywall_sim.umi_record import HumanEffects, capture, make_recording
 from drywall_sim.umi_replay import RobotSheet, replay
@@ -32,7 +32,7 @@ def side_by_side(seed, group, out, title):
     """Wrist view | fixed view | robot replay, lined up by recording time."""
     folder, task = ROOT / "data/umi" / group / str(seed), DrywallTask()
     wrist, fixed = ([f for f in imageio.get_reader(folder / f"{n}.mp4")] for n in ("wrist", "fixed"))
-    c = convert(load_recording(folder), RobotSheet(task.sim))
+    c = convert(load_recording(folder), RobotSheet(task.sim), **METHODS[BC_METHOD]["convert"])
     font, small = ImageFont.load_default(18), ImageFont.load_default(15)
     opt = mujoco.MjvOption()
     opt.geomgroup[3] = 0
@@ -54,7 +54,7 @@ def side_by_side(seed, group, out, title):
             d.text((10, S + 44), f"{title}   |   t = {k*0.1:4.1f} s   |   {state}   |   weld {s['weld_torque']:.1f} Nm (limit 5)   |   "
                    f"wall {info['wall_force_peak']:4.1f} N (limit 20)", fill="white", font=small)
             frames.append(np.asarray(canvas))
-        result = replay(task, seed, c.actions, on)
+        result = replay(task, seed, c, METHODS[BC_METHOD]["recover"], on)
     frames += [frames[-1]] * 15
     imageio.mimwrite(out, frames, fps=10, quality=8, macro_block_size=8)
     return result, np.array(trace), c
@@ -70,7 +70,7 @@ def rebuild(seed):
     for i in np.flatnonzero(ok):
         raw[i] = compose(to_robot, compose((rec.pos[i], quat_to_mat(rec.quat[i])), inverse(TOOL_TO_CAMERA)))[0]
     true = np.column_stack([np.interp(st, truth.t, x) for x in truth.tool_pos.T])
-    return rec, raw, true, convert(rec, RobotSheet(task.sim))
+    return rec, raw, true, convert(rec, RobotSheet(task.sim), **METHODS[BC_METHOD]["convert"])
 
 
 def path_plot(seed):
@@ -87,7 +87,9 @@ def path_plot(seed):
     ax[1].axhline(0, color=INK, lw=1)
     ax[1].plot(rec.t, off(rec.t, raw), color=ORANGE, lw=1.2, label="shaky recording (gaps = tracking lost)")
     ax[1].plot(c.source_time[1:], off(c.source_time, conv)[1:], color=BLUE, lw=2, label="converted")
-    lo, hi = np.nanmin(off(rec.t, raw)), np.nanmax(off(rec.t, raw))
+    both = np.r_[off(rec.t, raw), off(c.source_time, conv)[1:]]
+    lo, hi = np.nanmin(both), np.nanmax(both)
+    ax[1].text(rec.release_signal - 0.3, lo, "steady approach:\nsame line, different timing", color=MUTED, ha="right", va="bottom")
     for te, name in ((rec.attach_signal, "attach"), (rec.release_signal, "release")):
         ax[1].axvline(te - SIGNAL_DELAY, color=MUTED, lw=1, ls=":")
         ax[1].text(te - SIGNAL_DELAY + 0.1, hi + 0.12 * (hi - lo), name, color=MUTED)
@@ -116,29 +118,28 @@ def rejected_plot(seed, detail):
 
 
 def failed_plot(seed, trace, ending):
-    fig, axes = plt.subplots(2, 1, figsize=(9, 5), sharex=True, layout="constrained")
-    for ax, col, limit, name in ((axes[0], 1, 5, "Weld torque (Nm)"), (axes[1], 3, 20, "Wall force (N)")):
+    fig, axes = plt.subplots(3, 1, figsize=(9, 7), sharex=True, layout="constrained")
+    for ax, col, limit, name in ((axes[0], 1, 5, "Weld torque (Nm)"), (axes[1], 2, 60, "Weld force (N)"), (axes[2], 3, 20, "Wall force (N)")):
         ax.plot(trace[:, 0], trace[:, col], color=BLUE, lw=2)
         ax.axhline(limit, color=CRITICAL, lw=1.2, ls="--")
         ax.text(0.05, limit, " limit", color=CRITICAL, va="bottom")
         ax.set_title(name)
         ax.set_ylim(0, max(limit, trace[:, col].max()) * 1.25)
-    axes[1].set_xlabel("replay time (s)")
+    axes[2].set_xlabel("replay time (s)")
     fig.suptitle(f"Failed replay {seed}: ended by {ending} at {trace[-1, 0]:.1f} s", x=0.01, ha="left", weight="bold")
     fig.savefig(OUT / "stage4_failed_replay.png", dpi=140)
 
 
 if __name__ == "__main__":
-    rows = {r["seed"]: r for r in json.loads((OUT / "stage4_recordings.json").read_text())}
-    good = next(s for s, r in rows.items() if r["corrected"].get("ending") == "success")
-    # A failure at the wall, after a complete carry: the more instructive kind.
-    bad = next(s for s, r in rows.items() if r["corrected"].get("ending") == "weld_broken"
-               and r["corrected"]["steps"] - r["corrected"]["attach_step"] > 50)
-    rej = json.loads((OUT / "stage4_recordings_bad.json").read_text())[0]
+    res = json.loads((OUT / f"stage4_replay_{BC_METHOD}.json").read_text())
+    rows = {r["seed"]: r for r in res["recordings"]}
+    good = next(s for s, r in rows.items() if r.get("ending") == "success")
+    bad = next(s for s, r in rows.items() if r.get("ending") == "wall_force")
+    rej = res["recordings_bad"][0]
     r, _, _ = side_by_side(good, "recordings", OUT / "stage4_side_by_side.mp4", f"recording {good}")
     assert r["ending"] == "success"
     r, trace, _ = side_by_side(bad, "recordings", OUT / "stage4_failed_replay.mp4", f"recording {bad}, failed")
     failed_plot(bad, trace, r["ending"])
     path_plot(good)
-    rejected_plot(rej["seed"], rej["corrected"]["detail"])
+    rejected_plot(rej["seed"], rej["detail"])
     print("success example", good, "| failed", bad, r["ending"], trace[-4:].round(1).tolist(), "| rejected", rej["seed"])

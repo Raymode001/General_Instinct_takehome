@@ -14,10 +14,12 @@ py -3.11 -m venv .venv
 .venv\Scripts\python scripts\make_video.py      # outputs\test3_scripted_placement.mp4
 ```
 
-Stage 4 (about 8 minutes):
+Stage 4 (about 15 minutes):
 
 ```
 .venv\Scripts\python scripts\make_umi_dataset.py recordings_bad recordings_high_error recordings
+.venv\Scripts\python scripts\replay_dataset.py                 # four methods, 100 recordings each
+.venv\Scripts\python scripts\stage4_gap_check.py blind         # lost movement; also recover_steady
 .venv\Scripts\python scripts\stage4_report.py
 .venv\Scripts\python scripts\stage4_figures.py
 ```
@@ -42,7 +44,7 @@ Stage 4 (about 8 minutes):
 | `drywall_sim/umi_layout.py` | How the camera and marker are mounted |
 | `drywall_sim/umi_record.py` | Fakes a hand-held recording from a script run |
 | `drywall_sim/umi_convert.py` | Turns a recording into robot actions, or rejects it with a reason |
-| `drywall_sim/umi_replay.py`, `umi_data.py` | Replay and saving; loading the data BC may use |
+| `drywall_sim/umi_replay.py`, `umi_data.py` | Replay; loading the data BC and stage 6 may use |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
 | `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion |
 

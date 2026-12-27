@@ -80,6 +80,11 @@ AIM_GAP, LOCKED_GAP = 0.0035, 0.0043
 # At the release signal the panel was flush on the wall: aim for the middle of the usable 0-1.4 mm of
 # push (20 N limit at about 14 N per mm).
 PRESS = 0.0007
+# Steady contacts (option A). Slow hand sway cannot be told from intended motion by its speed, but while
+# something is being attached or pressed flush, the person means to hold still.
+STILL = 0.005            # m, "at the grab point": about three times the typical sway
+BLEND = 0.3              # s, to fade from the recorded path to the steady one and back
+SETTLE = 0.5             # s at rest on the wall before the release: the 0.3 s rule plus 0.2 s to come to rest
 
 
 class Rejected(Exception):
@@ -144,10 +149,42 @@ def _contact_correction(t, pos, quat, t_attach, t_release, target, panel, press,
     ww = _ramp(t, t_attach + 0.5, w0)
     dp, dr = wa[:, None] * ga + ww[:, None] * gw, wa[:, None] * ra + ww[:, None] * rw
     newq = np.array([_quat(rotvec_to_mat(r) @ quat_to_mat(q)) for r, q in zip(dr, quat)])
-    return pos + dp, newq, dict(
+    return pos + dp, newq, want_grab, want_wall, dict(
         correction_attach_mm=float(np.linalg.norm(ga)) * 1e3, correction_attach_deg=float(np.rad2deg(np.linalg.norm(ra))),
         correction_wall_mm=float(np.linalg.norm(gw)) * 1e3, correction_wall_deg=float(np.rad2deg(np.linalg.norm(rw))),
         correction_max_mm=float(np.linalg.norm(dp, axis=1).max()) * 1e3)
+
+
+def _mix(a, b, w):
+    """Pose between a (w=0) and b (w=1)."""
+    return a[0] + w * (b[0] - a[0]), a[1] @ rotvec_to_mat(w * mat_to_rotvec(a[1].T @ b[1]))
+
+
+def _steady_contacts(t, pos, quat, t_attach, t_release, grab, wall):
+    """Hold still while attaching; straight line at constant speed for the last 20 mm to the wall, then hold.
+
+    `grab` and `wall` are the corrected contact poses, estimated from the recording and its readings.
+    """
+    path = [(p, quat_to_mat(q)) for p, q in zip(pos, quat)]
+    away = np.linalg.norm(pos - grab[0], axis=1) > STILL
+    before, after = np.flatnonzero(away & (t < t_attach)), np.flatnonzero(away & (t > t_attach))
+    t0, t1 = t[before[-1]], t[after[0]]
+    w = _ramp(t, t0 - BLEND, t0) * (1 - _ramp(t, t1, t1 + BLEND))
+
+    distance = (wall[0] - pos) @ wall[1][:, 2]             # along the tool axis, which points into the wall
+    i = np.flatnonzero((distance > NEAR) & (t < t_release))[-1]
+    entry, arrive = path[i], max(t[i] + DT, t_release - SETTLE)
+    out = []
+    for tk, wk, pose in zip(t, w, path):
+        if tk > t[i]:
+            line = _mix(entry, wall, min(1.0, (tk - t[i]) / (arrive - t[i])))
+            pose = _mix(line, pose, float(_ramp(tk, t_release, t_release + BLEND)))
+        elif wk > 0:
+            pose = _mix(pose, grab, wk)
+        out.append(pose)
+    return np.array([x[0] for x in out]), np.array([_quat(x[1]) for x in out]), dict(
+        hold_attach_s=float(t1 - t0), wall_approach_s=float(arrive - t[i]),
+        wall_approach_mm_s=float(np.linalg.norm(wall[0] - entry[0]) / (arrive - t[i])) * 1e3)
 
 
 def _quat(R):
@@ -179,7 +216,7 @@ def _limit_steps(times, poses, max_dpos, max_drot):
     return np.array(tn), out, slowed
 
 
-def convert(rec, robot, correct_contacts=True):
+def convert(rec, robot, correct_contacts=True, steady_contacts=False):
     """Recording -> Converted, or raises Rejected. `robot` offers ik, home_q, joint_speed, max_dpos,
     max_drot and panel_half_thickness: the arm and tool data sheet, nothing about the scene."""
     t = rec.t
@@ -202,9 +239,13 @@ def convert(rec, robot, correct_contacts=True):
                  smoothing_wall_median_mm=float(np.median(moved[before_wall])))
     if correct_contacts:
         target = compose(rec.marker_in_robot, MARKER_TO_TARGET)
-        pos, quat, s = _contact_correction(t, pos, quat, t_attach, t_release, target, rec.panel_in_robot, PRESS,
-                                           robot.panel_half_thickness)
+        pos, quat, grab, wall, s = _contact_correction(t, pos, quat, t_attach, t_release, target, rec.panel_in_robot, PRESS,
+                                                       robot.panel_half_thickness)
         stats |= s
+        if steady_contacts:
+            corrected = pos
+            pos, quat, s = _steady_contacts(t, pos, quat, t_attach, t_release, grab, wall)
+            stats |= s | dict(steady_max_mm=float(np.linalg.norm(pos - corrected, axis=1).max()) * 1e3)
 
     times, poses = resample(t, pos, quat, DT)
     # The robot starts from its own rest pose, which it knows from its joint sensors.

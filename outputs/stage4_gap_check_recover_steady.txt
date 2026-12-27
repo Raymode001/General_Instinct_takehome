@@ -1,0 +1,24 @@
+endings equal to the saved run: 100 of 100
+
+Movement discarded per run: median / largest. Sum over steps of the lost length, mm and deg
+  before attach  cap    0.0 /    0.0 mm,  0.00 /  0.00 deg | speed limit/IK 0.00 mm, 0.00 deg | steps capped 0/3908
+  on rack        cap    0.0 /    5.2 mm,  0.00 /  0.19 deg | speed limit/IK 0.00 mm, 0.00 deg | steps capped 1/798
+  carrying       cap    0.0 /    0.0 mm,  0.00 /  0.00 deg | speed limit/IK 0.00 mm, 0.00 deg | steps capped 0/13499
+  at wall        cap    0.0 /    0.6 mm,  0.00 /  0.02 deg | speed limit/IK 0.00 mm, 0.00 deg | steps capped 0/1203
+
+Gap commanded minus planned pose, and whether it predicts failure (0.5 = no, 1 = perfectly)
+  just before attach        n=100  all   0.0 mm median,   0.0 max, 0.00 deg, height +0.0 mm | success   0.0 mm 0.00 deg | failure   0.0 mm 0.00 deg | predicts: mm 0.50, deg 0.50
+  on leaving the rack       n= 98  all   0.0 mm median,   0.0 max, 0.00 deg, height +0.0 mm | success   0.0 mm 0.00 deg | failure   0.0 mm 0.00 deg | predicts: mm 0.49, deg 0.50
+  step before wall contact  n= 96  all   0.0 mm median,   0.0 max, 0.00 deg, height +0.0 mm | success   0.0 mm 0.00 deg | failure   0.0 mm 0.00 deg | predicts: mm 0.29, deg 0.50
+
+Largest gap before the wall, and how those runs ended
+    0 to    1 mm:  99 runs, 77 succeeded
+    1 to   20 mm:   1 runs, 1 succeeded
+   20 to 1000 mm:   0 runs, 0 succeeded
+  runs over 1 mm: 10027 (5 mm, success)
+
+Ending by where it happened, runs:
+  success      {'at wall': 78}
+  timeout      {'carrying': 10}
+  wall_force   {'at wall': 10}
+  weld_broken  {'on rack': 2}

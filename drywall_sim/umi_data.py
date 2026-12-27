@@ -16,16 +16,34 @@ def load_recording(folder):
                      pose("marker_in_recording"), pose("marker_in_robot"), pose("panel_in_robot"), str(f["instruction"]))
 
 
-def load_bc_runs(root=DATA / "replays"):
-    """The only data behaviour cloning may use: successful replays of the `recordings` group.
+# How a recording was turned into a run. Later ones build on earlier ones.
+METHODS = {
+    "uncorrected": dict(convert=dict(correct_contacts=False), recover=False),
+    "blind": dict(convert={}, recover=False),       # relative moves played as they are
+    "recover": dict(convert={}, recover=True),      # aims at the planned pose, so lost movement is recovered
+    "recover_steady": dict(convert=dict(steady_contacts=True), recover=True),   # plus option A
+}
+BC_METHOD = "recover_steady"
 
-    High-error and bad recordings are never included. One entry per run, so splits are by run.
+
+def load_all_runs(methods=tuple(METHODS), root=DATA / "replays"):
+    """Every replay of the `recordings` group, failures included, with rewards: material for stage 6.
+
+    The same seed appears once per method. Split by seed, never by entry.
     """
     runs = []
-    for p in sorted((Path(root) / "recordings").glob("*.npz")):
-        f = np.load(p)
-        if group_of(int(f["seed"])) != "recordings" or str(f["group"]) != "recordings":
-            raise ValueError(f"{p} does not belong to the recordings group")
-        if f["success"]:
+    for method in methods:
+        for p in sorted((Path(root) / method / "recordings").glob("*.npz")):
+            f = np.load(p)
+            if group_of(int(f["seed"])) != "recordings" or str(f["group"]) != "recordings" or str(f["method"]) != method:
+                raise ValueError(f"{p} is in the wrong folder")
             runs.append({k: f[k] for k in f.files})
     return runs
+
+
+def load_bc_runs(root=DATA / "replays"):
+    """The only data behaviour cloning may use: successful replays of the `recordings` group, one method.
+
+    Failed, high-error and bad recordings are never included. One entry per run, so splits are by run.
+    """
+    return [r for r in load_all_runs((BC_METHOD,), root) if r["success"]]

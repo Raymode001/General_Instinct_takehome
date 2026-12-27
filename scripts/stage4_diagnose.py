@@ -1,4 +1,4 @@
-"""Why do replays fail? Diagnosis only: nothing here feeds back into the data or the converter."""
+"""Why do replays of the final method fail? stage4_diagnose.py START END. Diagnosis only: nothing here feeds back into the data or the converter."""
 import dataclasses
 import json
 import sys
@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from drywall_sim.seeds import GROUPS
 from drywall_sim.task import DrywallTask
 from drywall_sim.umi_convert import Rejected, convert
+from drywall_sim.umi_data import BC_METHOD, METHODS
 from drywall_sim.umi_record import HumanEffects, capture, make_recording
 from drywall_sim.umi_replay import RobotSheet, replay
 
@@ -31,7 +32,7 @@ def one(seed):
     for name, fx in CASES.items():
         rec, _, _ = make_recording(truth, task.sim.cfg, fx)   # same random numbers, one source set to zero
         try:
-            c = convert(rec, robot)
+            c = convert(rec, robot, **METHODS[BC_METHOD]["convert"])
         except Rejected as e:
             out[name] = "rejected " + e.reason
             continue
@@ -42,7 +43,7 @@ def one(seed):
             c2 = info["sim"]["contacts"]
             last.update(rack=c2.get(("panel", "rack"), 0.0), wall=c2.get(("panel", "wall"), 0.0), dist=info["target_dist"],
                         force=info["sim"]["weld_force"], torque=info["sim"]["weld_torque"])
-        r = replay(task, seed, c.actions, note)
+        r = replay(task, seed, c, METHODS[BC_METHOD]["recover"], note)
         where = "rack" if last["rack"] > 0 else "wall" if last["wall"] > 0 else "air"
         limit = "force" if last["force"] > 60 else "torque" if last["torque"] > 5 else ""
         out[name] = r["ending"] if r["ending"] == "success" else f"{r['ending']} at {where} {limit}".strip() \
@@ -53,7 +54,7 @@ def one(seed):
 
 if __name__ == "__main__":
     seeds = GROUPS["recordings"][int(sys.argv[1]):int(sys.argv[2])]
-    with ProcessPoolExecutor(5) as ex:
+    with ProcessPoolExecutor(6) as ex:
         rows = list(ex.map(one, seeds))
     for name in CASES:
         print(f"{name:26s}", dict(Counter(r[name] for r in rows).most_common()))
