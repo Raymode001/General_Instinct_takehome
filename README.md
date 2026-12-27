@@ -1,13 +1,13 @@
-# Drywall placement: simulator, task and synthetic UMI recordings (stages 1-4)
+# Drywall placement: simulator, task synthetic UMI recordings and cloning (stages 1-5)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
-No learning code yet. Reasons for the choices: [DECISIONS.md](DECISIONS.md).
+Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
 ## Run it (Windows, developed on Python 3.11.3)
 
 ```
 py -3.11 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python scripts\reach_check.py     # can the arm do the whole path?
 .venv\Scripts\python -m pytest -n 6             # all tests, a few minutes
 .venv\Scripts\python scripts\report.py          # the numbers from that test run
@@ -22,6 +22,14 @@ Stage 4 (about 15 minutes):
 .venv\Scripts\python scripts\stage4_gap_check.py blind         # lost movement; also recover_steady
 .venv\Scripts\python scripts\stage4_report.py
 .venv\Scripts\python scripts\stage4_figures.py
+```
+
+Stage 5, behavioural cloning (policy files are in `policies/bc`):
+
+```
+.venv\Scripts\python scripts\train_bc.py a1_prev:0 a1_noprev:0 a8_prev:0 a8_noprev:0    # VERSION:TRAINING SEED
+.venv\Scripts\python scripts\evaluate_bc.py a1_prev_s0                                 # 100 validation starts
+.venv\Scripts\python scripts\stage5_report.py
 ```
 
 ## Files
@@ -45,8 +53,9 @@ Stage 4 (about 15 minutes):
 | `drywall_sim/umi_record.py` | Fakes a hand-held recording from a script run |
 | `drywall_sim/umi_convert.py` | Turns a recording into robot actions, or rejects it with a reason |
 | `drywall_sim/umi_replay.py`, `umi_data.py` | Replay; loading the data BC and stage 6 may use |
+| `drywall_sim/bc.py`, `evaluate.py` | Cloning: data split, scaling, training, policy files; running a policy and noting how far it got |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning |
 
 ## Simulator actions (stage 1)
 

@@ -1,0 +1,34 @@
+recorded actions only (must succeed): success 10/10, endings ['success', 'success', 'success', 'success', 'success', 'success', 'success', 'success', 'success', 'success'], touched wall 10
+policy from the start: success 0/10, endings ['timeout', 'timeout', 'weld_broken', 'timeout', 'timeout', 'timeout', 'timeout', 'weld_broken', 'timeout', 'timeout'], touched wall 1
+recorded until 1.5 s after attaching, then policy: success 0/10, endings ['weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'timeout'], touched wall 7
+recorded until 4 s before the release, then policy: success 0/10, endings ['weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'weld_broken', 'timeout', 'weld_broken', 'timeout', 'weld_broken', 'weld_broken'], touched wall 10
+validation starts: closest to the grab point (mm), and there the commanded move per step (mm), seconds
+  30000 timeout      closest   14.5 mm at  3.8 s, move 0.47 mm; last 5 s mean move 0.01 mm, end distance 24 mm
+  30001 timeout      closest   20.1 mm at 22.3 s, move 39.36 mm; last 5 s mean move 18.35 mm, end distance 169 mm
+  30002 timeout      closest   22.9 mm at  3.9 s, move 0.55 mm; last 5 s mean move 0.01 mm, end distance 32 mm
+  30003 timeout      closest   11.0 mm at  6.4 s, move 0.46 mm; last 5 s mean move 0.01 mm, end distance 16 mm
+  30004 robot_hit    closest   16.8 mm at  4.8 s, move 1.60 mm; last 5 s mean move 35.32 mm, end distance 824 mm
+  30005 timeout      closest   24.4 mm at  3.9 s, move 0.55 mm; last 5 s mean move 0.01 mm, end distance 33 mm
+  30006 timeout      closest   13.1 mm at  4.9 s, move 1.80 mm; last 5 s mean move 0.08 mm, end distance 23 mm
+  30007 timeout      closest   13.1 mm at  4.7 s, move 0.23 mm; last 5 s mean move 0.00 mm, end distance 43 mm
+  30008 timeout      closest   17.6 mm at  4.7 s, move 0.05 mm; last 5 s mean move 0.01 mm, end distance 26 mm
+  30009 robot_hit    closest    5.6 mm at  6.2 s, move 28.57 mm; last 5 s mean move 22.68 mm, end distance 317 mm
+  30010 timeout      closest   10.5 mm at 28.8 s, move 0.00 mm; last 5 s mean move 0.01 mm, end distance 10 mm
+  30011 timeout      closest   14.8 mm at  4.0 s, move 0.47 mm; last 5 s mean move 0.01 mm, end distance 21 mm
+  30012 weld_broken  closest    4.5 mm at  5.6 s, move 2.15 mm; last 5 s mean move 9.53 mm, end distance 4 mm
+  30013 timeout      closest   18.9 mm at  4.2 s, move 1.46 mm; last 5 s mean move 0.01 mm, end distance 23 mm
+  30014 weld_broken  closest    4.9 mm at  6.2 s, move 1.13 mm; last 5 s mean move 5.81 mm, end distance 5 mm
+  30015 timeout      closest    5.0 mm at 11.4 s, move 0.16 mm; last 5 s mean move 35.59 mm, end distance 5 mm
+  30016 timeout      closest   20.1 mm at  5.0 s, move 0.10 mm; last 5 s mean move 0.01 mm, end distance 29 mm
+  30017 timeout      closest   11.6 mm at 29.9 s, move 0.03 mm; last 5 s mean move 0.03 mm, end distance 12 mm
+  30018 timeout      closest    7.9 mm at  3.9 s, move 0.29 mm; last 5 s mean move 0.00 mm, end distance 9 mm
+  30019 timeout      closest    9.6 mm at 23.9 s, move 5.65 mm; last 5 s mean move 17.63 mm, end distance 148 mm
+[1]+  Done                    .venv/Scripts/python scripts/evaluate_bc.py a1_prev_s1 a1_prev_s2 a8_prev_s1 a8_prev_s2 > /tmp/ev.txt
+
+[exited with code 0]
+
+Freeze test (scripts/stage5_freeze.py)
+frozen before attaching: 20 of 60 runs, 17 mm from the grab point (median; 7 to 40)
+  forward move the network asks for: -0.02 mm per step
+  same moment, told that it just moved 2 mm forward: +0.92 mm per step
+training data 5-25 mm before the grab point: 510 of 14950 steps (3.4%), 13% of them nearly still (under 0.5 mm)

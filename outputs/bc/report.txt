@@ -1,0 +1,44 @@
+Counts out of 100 validation starts. touched_wall = while holding the panel.
+
+policy                success  clean_success       attached         lifted   touched_wall       released   score
+a1_prev_s0                  0              0             21             12             10              0    -5.1
+a1_noprev_s0                0              0             77              6              5              0   -11.0
+a8_prev_s0                  3              3             29             24             13              3    -3.6
+a8_noprev_s0                2              2             12              9              9              2    -3.1
+
+=== main version: a1_prev, 3 training seeds
+  seed 0                    0              0             21             12             10              0    -5.1
+  seed 1                    0              0             52             29             17              0    -8.2
+  seed 2                    0              0             36              9              7              0    -7.1
+  average                 0.0            0.0           36.3           16.7           11.3            0.0
+  spread (SD)             0.0            0.0           15.5           10.8            5.1            0.0
+  successes (0): position error none mm | angle none deg | highest wall force none N | time none s
+  runs that touched the wall (34): position error median 32.6, largest 330.3 mm | angle median 1.9, largest 58.9 deg | highest wall force median 14.5, largest 24.1 N | time median 23.8, largest 30.0 s
+  all runs (300): time median 30.0, largest 30.0 s
+      177  time ran out: never attached
+       48  weld broke at the rack
+       22  weld broke at the wall
+       14  robot hit something before attaching
+       12  time ran out: attached, never lifted
+       11  time ran out: never reached the wall
+        7  time ran out: touched the wall, never flush for 0.3 s
+        5  pressed the wall above 20 N
+        4  weld broke in the air
+
+=== best 8-action version: a8_prev, 3 training seeds
+  seed 0                    3              3             29             24             13              3    -3.6
+  seed 1                    0              0             16             16             16              0    -4.1
+  seed 2                    1              1             45             25             21              1    -7.1
+  average                 1.3            1.3           30.0           21.7           16.7            1.3
+  spread (SD)             1.5            1.5           14.5            4.9            4.0            1.5
+  successes (4): position error median 10.9, largest 15.2 mm | angle median 0.5, largest 0.7 deg | highest wall force median 9.8, largest 19.0 N | time median 25.4, largest 28.2 s
+  runs that touched the wall (50): position error median 12.4, largest 44.4 mm | angle median 1.6, largest 3.7 deg | highest wall force median 14.6, largest 20.1 N | time median 23.0, largest 30.0 s
+  all runs (300): time median 30.0, largest 30.0 s
+      210  time ran out: never attached
+       43  weld broke at the wall
+       29  weld broke at the rack
+       10  time ran out: never reached the wall
+        4  success
+        2  pressed the wall above 20 N
+        1  time ran out: attached, never lifted
+        1  time ran out: touched the wall, never flush for 0.3 s

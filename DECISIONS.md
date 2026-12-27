@@ -160,6 +160,44 @@ without steady contacts and is unchanged; steady contacts have their own test.
   out-of-reach recordings show the normal scene.
 - The recordings inherit the script's stop before attaching. Real UMI users were still moving at about 5 cm/s.
 
+## Converter check on new recordings
+
+(User) 50 new panel recordings, seeds 50000-50049 (`converter_check`, never for training, validation or final test),
+converter unchanged, run once: 50 accepted, **43 placed (86 %)**, against 78 of 100 before. `outputs/converter_check.txt`.
+
+# Stage 5: behavioural cloning
+
+**Result: far below the target. The main version carries the panel to the wall in 11 of 100 starts on average (10, 17, 7),
+target 80, and never places it.** Work stopped here, as agreed. No data was added and no reward changed.
+
+| # | Decision | Reason |
+|---|---|---|
+| 43 | (User) Data: the 78 successful replays, split by whole run with seed 0 into 66 for training and 12 for stopping (`policies/bc/split.json`). Scaling from the 66 only | |
+| 44 | Network: 2 layers of 256, ReLU, mean squared error on scaled actions, Adam 0.001, batches of 256, stop after 40 rounds without improvement on the 12. Same for all versions, set before the first run, never tuned | Small enough for a CPU; a round is one pass through the data. |
+| 45 | Inputs are never scaled by less than 0.001 (1 mm, 0.06 deg) | Some inputs vary by under 0.1 mm; normal scaling would blow up tiny deviations. |
+| 46 | "Touched the wall" counts only while the panel is held | This is the "carried to the wall" of the target. |
+| 47 | Main version: 1 action, **with** the previous action. Success tied at 0; the agreed tie-break, reaching the wall, was 10 against 5 | (User) One action, so stage 7 is a fair comparison. Weak evidence: without it, more runs attached (77 against 21). |
+| 48 | Best 8-action version: also with the previous action (3 successes against 2) | One run apart is noise. |
+| 49 | Evaluation returns results only, never trajectories | Validation starts must not become training data. |
+
+| 100 validation starts, average of 3 training seeds (spread) | Attached | Lifted | To the wall | Released | Success |
+|---|---|---|---|---|---|
+| Main: 1 action, previous action | 36.3 (15.5) | 16.7 (10.8) | 11.3 (5.1) | 0 | 0 |
+| 8 actions, previous action | 30.0 (14.5) | 21.7 (4.9) | 16.7 (4.0) | 1.3 (1.5) | 1.3 (1.5) |
+
+### Why (`outputs/bc/diagnosis.txt`)
+
+- **Not the pipeline:** the recorded actions, played through the same code, succeed 10 of 10.
+- **Not only new starts:** from 10 of its own training starts the policy succeeds 0 times. Given a perfect run up to 4 s
+  before the release it still succeeds 0 of 10.
+- **It freezes by copying itself.** 59 % of the main version's runs never attach. In a frozen state (median 17 mm short) it
+  asks for -0.02 mm per step. With only the previous action input changed to "moved 2 mm forward" it asks for +0.92 mm.
+- **Leaving that input out does not solve it:** 77 attached, but 43 then broke the weld at the rack and 29 never lifted.
+- **Likely root cause: the data shows no corrections.** Every replay follows its plan and never reacts to the panel or the
+  wall, so the data has no example of being slightly off and coming back. Small errors grow. This is an inference from how
+  the data was made, not tested. Only 3.4 % of the steps are 5-25 mm before the grab point.
+- **At the wall** the weld nearly always breaks by torque (over 5 Nm), after touching off target or slightly tilted.
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |
@@ -167,8 +205,8 @@ without steady contacts and is unchanged; steady contacts have their own test.
 | Every seed has exactly one purpose; seeds used in stages 1-4 are listed and never reused for validation or final test | `drywall_sim/seeds.py`, `tests/test_8_leakage.py` |
 | Final test seeds raise an error everywhere except in `scripts/final_evaluation.py` (stage 8) | `seeds.check_seed`, called by every reset. It stops mistakes, not someone who edits the code |
 | Splits are by whole run; every version of a run stays in its group | One file per run, in the folder of its seed's group |
-| Normalization uses training data only | To be checked in the training stage; nothing is computed yet |
-| Models and settings are chosen on validation starts only | To be checked in the training stage |
+| Normalization uses training data only | Tested for all 8 policy files: equal to the scaling of the 66 runs, not of the 78 |
+| Models and settings are chosen on validation starts only | Tested: every evaluation file holds exactly the 100 validation starts. Their scores are slightly optimistic, because they also chose the version |
 | The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved, with and without steady contacts |
 | Replay actions use only the plan, the robot's commanded pose and the step limits | Tested by moving the true panel and target: same actions |
 | Several replays of one recording never end up on both sides of a split | BC loads one method only; `load_all_runs` must be split by seed (to be checked in stage 6) |
