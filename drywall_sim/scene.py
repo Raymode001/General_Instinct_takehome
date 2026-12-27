@@ -80,6 +80,9 @@ def build_model(cfg: Config):
     w.add_camera(name="overview", pos=[-1.15, -1.25, 1.35], mode=mujoco.mjtCamLight.mjCAMLIGHT_TARGETBODY,
                  targetbody="rack_view")
     w.add_body(name="rack_view", pos=[0.25, -0.2, 0.45])
+    # Moved by hand when rendering recordings: the camera on the hand-held tool.
+    cam = w.add_body(name="umi_camera", mocap=True)
+    cam.add_camera(name="wrist", fovy=100)
     return spec.compile()
 
 

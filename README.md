@@ -1,4 +1,4 @@
-# Drywall placement: simulator (stage 1) and task definition (stage 2)
+# Drywall placement: simulator, task and synthetic UMI recordings (stages 1-4)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
 No learning code yet. Reasons for the choices: [DECISIONS.md](DECISIONS.md).
@@ -12,6 +12,14 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m pytest -n 6             # all tests, a few minutes
 .venv\Scripts\python scripts\report.py          # the numbers from that test run
 .venv\Scripts\python scripts\make_video.py      # outputs\test3_scripted_placement.mp4
+```
+
+Stage 4 (about 8 minutes):
+
+```
+.venv\Scripts\python scripts\make_umi_dataset.py recordings_bad recordings_high_error recordings
+.venv\Scripts\python scripts\stage4_report.py
+.venv\Scripts\python scripts\stage4_figures.py
 ```
 
 ## Files
@@ -30,8 +38,13 @@ py -3.11 -m venv .venv
 | `drywall_sim/task.py` | The learning task: observation, 6-number action, attach/release rules, endings |
 | `drywall_sim/reward.py` | Turns raw measurements into reward parts and a total; re-scores saved data |
 | `drywall_sim/behaviours.py` | Good and bad behaviours used to check the reward |
-| `scripts/` | Reach check, video, results summary |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules |
+| `drywall_sim/seeds.py` | Which random starts may be used for what; blocks the final test starts |
+| `drywall_sim/umi_layout.py` | How the camera and marker are mounted |
+| `drywall_sim/umi_record.py` | Fakes a hand-held recording from a script run |
+| `drywall_sim/umi_convert.py` | Turns a recording into robot actions, or rejects it with a reason |
+| `drywall_sim/umi_replay.py`, `umi_data.py` | Replay and saving; loading the data BC may use |
+| `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion |
 
 ## Simulator actions (stage 1)
 

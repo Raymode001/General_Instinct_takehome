@@ -8,6 +8,7 @@ from .config import Config
 from .geometry import angle, compose, mat_to_quat, rotvec_to_mat
 from .home import HOME_Q
 from .ik import IKSolver
+from .seeds import check_seed
 from .scene import build_model, panel_on_rack, rack_pose, target_pose
 from .weld import Weld
 
@@ -53,7 +54,7 @@ class DrywallEnv:
         """Random start from `seed`, or a fixed one with start=(side m, lean rad, yaw rad)."""
         c = self.cfg
         if start is None:
-            rng = np.random.default_rng(seed)
+            rng = np.random.default_rng(check_seed(seed))
             start = (rng.uniform(-c.start_side, c.start_side), rng.uniform(*c.start_lean),
                      rng.uniform(-c.start_yaw, c.start_yaw))
         self.start = start
@@ -90,7 +91,8 @@ class DrywallEnv:
         dp, dr = (v * min(1.0, cap / max(np.linalg.norm(v), 1e-12))
                   for v, cap in ((a[:3], c.max_dpos), (a[3:6], c.max_drot)))
         goal = compose(self.command_pose(), (dp, rotvec_to_mat(dr)))
-        q_goal, info["ik_pos_err"], info["ik_rot_err"] = self.ik.solve(goal, self.q_cmd)
+        # Very tight tolerance: moves are relative, so leftover errors would add up step after step.
+        q_goal, info["ik_pos_err"], info["ik_rot_err"] = self.ik.solve(goal, self.q_cmd, tol_pos=1e-7, tol_rot=1e-7)
         dq = q_goal - self.q_cmd
         dq = dq * min(1.0, float(np.min(JOINT_SPEED * c.control_dt / np.maximum(np.abs(dq), 1e-12)))) / self.substeps
 

@@ -46,6 +46,10 @@ class IKSolver:
             Jinv = J.T @ np.linalg.inv(J @ J.T + self.damping**2 * np.eye(6))
             dq = Jinv @ err
             # 7 joints, 6 pose numbers: use the spare freedom to drift to a comfortable posture.
-            dq += (np.eye(7) - Jinv @ J) @ (self.posture_gain * self.posture_w * (self.posture - q))
+            # Only in the first rounds: the pull itself disturbs the tool a little, so the last rounds
+            # must be free to settle exactly. It needs the undamped inverse for the same reason.
+            if i < 3:
+                exact = J.T @ np.linalg.inv(J @ J.T + 1e-9 * np.eye(6))
+                dq += (np.eye(7) - exact @ J) @ (self.posture_gain * self.posture_w * (self.posture - q))
             dq *= min(1.0, 0.3 / max(np.abs(dq).max(), 1e-9))
             q = np.clip(q + dq, self.lo, self.hi)

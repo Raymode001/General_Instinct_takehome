@@ -1,0 +1,72 @@
+[
+ {
+  "seed": 9005,
+  "contact_correction": false,
+  "max_mm": 0.6191943651163238,
+  "median_mm": 0.008293657984389956,
+  "max_deg": 0.08602280607507862
+ },
+ {
+  "seed": 9005,
+  "contact_correction": true,
+  "max_mm": 0.9123638760153508,
+  "median_mm": 0.4946975114790361,
+  "max_deg": 0.08404828948159417
+ },
+ {
+  "seed": 9006,
+  "contact_correction": false,
+  "max_mm": 0.6094804285229,
+  "median_mm": 0.010107652586460597,
+  "max_deg": 0.07379988726824874
+ },
+ {
+  "seed": 9006,
+  "contact_correction": true,
+  "max_mm": 0.9606505609737205,
+  "median_mm": 0.5449585861589382,
+  "max_deg": 0.07771733078885958
+ },
+ {
+  "seed": 9007,
+  "contact_correction": false,
+  "max_mm": 0.6187841286782442,
+  "median_mm": 0.013239350102451298,
+  "max_deg": 0.10376007401867002
+ },
+ {
+  "seed": 9007,
+  "contact_correction": true,
+  "max_mm": 0.854175819304251,
+  "median_mm": 0.5341499032087801,
+  "max_deg": 0.10383700720675784
+ },
+ {
+  "seed": 9008,
+  "contact_correction": false,
+  "max_mm": 0.6114134530132621,
+  "median_mm": 0.01016753875079071,
+  "max_deg": 0.07448679646046422
+ },
+ {
+  "seed": 9008,
+  "contact_correction": true,
+  "max_mm": 0.9452575771542812,
+  "median_mm": 0.5349534857685514,
+  "max_deg": 0.08084186981851185
+ },
+ {
+  "seed": 9009,
+  "contact_correction": false,
+  "max_mm": 0.6143470527555227,
+  "median_mm": 0.012531886637569711,
+  "max_deg": 0.08437872950565059
+ },
+ {
+  "seed": 9009,
+  "contact_correction": true,
+  "max_mm": 0.9373951810001837,
+  "median_mm": 0.5536835207948829,
+  "max_deg": 0.08443950627461638
+ }
+]

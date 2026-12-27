@@ -88,3 +88,52 @@ Fixed on 2026-12-26, before the first synthetic recording was made. Not to be tu
 | Marker and panel reading error | 1 mm, 0.2 deg | Estimated, optimistic: the UMI paper reports 6.1 mm and 3.5 deg mean tracking error |
 
 The measured task is light cup handling, not carrying a 1 kg panel.
+
+## Step B: recording, conversion, replay
+
+| # | Decision | Reason |
+|---|---|---|
+| 31 | (User) A recording reaches the robot's frame through a marker beside the target. The converter gets three readings, each 1 mm / 0.2 deg off: marker seen by the device, marker seen by the robot, panel start pose | A path in its own starting frame cannot otherwise be linked to the robot. |
+| 32 | (User) Contact correction: at the attach signal the cup was at the grab point (aim 3.5 mm away, the middle of what the 5 mm rule accepts); at release the panel was flush (aim 0.7 mm into the wall, the middle of the 0-1.4 mm that stays below 20 N) | At the wall only distance and tilt are corrected, because flush contact says nothing about where on the wall the panel sits. |
+| 33 | (User) Rejection: tracking lost for over 0.5 s, or a jump above 2 m/s (`tracking_lost`); arm over 2 mm / 1 deg short, or a joint above top speed (`out_of_reach`) | Reasons are logged with the measured value. |
+| 34 | (User) A move above 25 mm / 6 deg per step is split into several steps, never cut short | Cutting would change where the path ends. |
+| 35 | Smoother: a weighted average that keeps corners (6 Hz down to 10 %, 8 Hz to 1 %) | A plain average bent the clean path by up to 1.6 mm. Chosen on clean test recordings only. |
+| 36 | The converter knows the average signal delay (0.1 s) **because we chose it**. On a real device it would have to be measured | Recorded as a limitation, as requested. |
+| 37 | Simulator fix: IK in `step()` now settles to 0.0001 mm, and its pull towards the rest posture acts only in the first rounds | Leftover errors added up to 3 mm over 180 relative moves. The self-correcting script hid it; blind replay exposed it. All stage 1 and 2 tests were repeated and pass. |
+| 38 | (User) High-error recordings never enter BC data (`umi_data.load_bc_runs`) | They are a report-only check at the tracking error the UMI paper reports. |
+
+### Open problem: 35 of 100 replays succeed, below the required 50
+
+Work stopped here, as agreed. No effect size was changed and no extra recordings were made. See
+`outputs/stage4_report.txt` and `outputs/stage4_diagnosis.txt`.
+
+- 30 broke the weld, 18 were never flush long enough to be released, 16 pushed the wall above 20 N, 1 never attached.
+- Removing one error source at a time (40 recordings; diagnosis only): all effects 11, no reading error 19,
+  no sway 35, neither 38 successes.
+- Mechanism: sway (1.5 mm, 0.4 deg, an estimate) survives smoothing, because it is as slow as intended motion. While
+  the panel touches the rack or wall the replay copies it blindly, and the stiff arm turns it into force and torque.
+  At the wall the usable window is only about 1.4 mm.
+- The fake is unrealistic here: a real hand could not sway into a rack or wall it is touching.
+- An earlier run, before the final IK tolerance, gave 34 of 100. Its shake was a different random draw, because
+  run lengths changed slightly.
+
+### Known limitations (stage 4)
+
+- The policy receives exact tool, panel and target positions, which a real robot would not have.
+- Commanded-minus-actual tool pose, exact panel and target poses, forces, gaps and joint angles cannot come from a real
+  UMI recording. Here they come from the replay.
+- At the UMI paper's tracking error (6.1 mm, 3.5 deg) 0 of 20 replays succeed.
+- In the pictures the drawn tool follows the script while the camera shakes, so they differ by 1-2 mm. Pictures of
+  out-of-reach recordings show the normal scene.
+- The recordings inherit the script's stop before attaching. Real UMI users were still moving at about 5 cm/s.
+
+# Data leakage rules (standing)
+
+| Rule | Where it is enforced |
+|---|---|
+| Every seed has exactly one purpose; seeds used in stages 1-4 are listed and never reused for validation or final test | `drywall_sim/seeds.py`, `tests/test_8_leakage.py` |
+| Final test seeds raise an error everywhere except in `scripts/final_evaluation.py` (stage 8) | `seeds.check_seed`, called by every reset. It stops mistakes, not someone who edits the code |
+| Splits are by whole run; every version of a run stays in its group | One file per run, in the folder of its seed's group |
+| Normalization uses training data only | To be checked in the training stage; nothing is computed yet |
+| Models and settings are chosen on validation starts only | To be checked in the training stage |
+| The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved |

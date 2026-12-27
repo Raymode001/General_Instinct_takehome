@@ -9,13 +9,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 181,
-  "peak_wall": 5.195841694107436,
-  "peak_weld": 11.187501813299596,
-  "attach_mm": 4.235893915248139,
-  "attach_deg": 0.042955977424065664,
-  "release_mm": 0.3809035131948463,
-  "final_mm": 0.3753268791115739
+  "steps": 175,
+  "peak_wall": 4.709798994094586,
+  "peak_weld": 10.717993655763863,
+  "attach_mm": 4.161701499779467,
+  "attach_deg": 0.04409567279472531,
+  "release_mm": 0.04035594447876273,
+  "final_mm": 0.04346468318646587
  },
  {
   "seed": 3071,
@@ -27,13 +27,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 171,
-  "peak_wall": 5.125226812703205,
-  "peak_weld": 11.171914031548699,
-  "attach_mm": 4.254393595366853,
-  "attach_deg": 0.032131424165906364,
-  "release_mm": 0.37780440616869004,
-  "final_mm": 0.3722810172133271
+  "steps": 165,
+  "peak_wall": 4.706466800642913,
+  "peak_weld": 10.724835368158539,
+  "attach_mm": 4.184003548945331,
+  "attach_deg": 0.03308426622341951,
+  "release_mm": 0.040332548246145385,
+  "final_mm": 0.04349066808534506
  },
  {
   "seed": 3072,
@@ -45,13 +45,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 171,
-  "peak_wall": 5.1686275921078915,
-  "peak_weld": 11.226463811571184,
-  "attach_mm": 4.26687037747418,
-  "attach_deg": 0.03183814222983779,
-  "release_mm": 0.37936879855999206,
-  "final_mm": 0.37384669134610654
+  "steps": 163,
+  "peak_wall": 4.7159056489732745,
+  "peak_weld": 11.340162586541368,
+  "attach_mm": 4.2173980999464185,
+  "attach_deg": 0.031680327459171,
+  "release_mm": 0.04106623641818847,
+  "final_mm": 0.044165168941739504
  },
  {
   "seed": 3073,
@@ -63,13 +63,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 170,
-  "peak_wall": 5.169757765551641,
-  "peak_weld": 11.20010056814862,
-  "attach_mm": 4.2545869138327586,
-  "attach_deg": 0.03519103626451926,
-  "release_mm": 0.3792326479670989,
-  "final_mm": 0.3736843696805806
+  "steps": 163,
+  "peak_wall": 4.7139846515405,
+  "peak_weld": 11.348975621990922,
+  "attach_mm": 4.209814813982996,
+  "attach_deg": 0.03567013115949707,
+  "release_mm": 0.040564354559165176,
+  "final_mm": 0.04366036981915466
  },
  {
   "seed": 3074,
@@ -81,13 +81,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 171,
-  "peak_wall": 5.161294696156457,
-  "peak_weld": 11.171472834194333,
-  "attach_mm": 4.241081770001765,
-  "attach_deg": 0.039114075922116576,
-  "release_mm": 0.3787989570467913,
-  "final_mm": 0.3732451065819846
+  "steps": 165,
+  "peak_wall": 4.708694535273735,
+  "peak_weld": 10.715873413736123,
+  "attach_mm": 4.1698788661464485,
+  "attach_deg": 0.040094994653051094,
+  "release_mm": 0.04030907221979485,
+  "final_mm": 0.043430548214911394
  },
  {
   "seed": 3075,
@@ -99,13 +99,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 171,
-  "peak_wall": 5.175300141427934,
-  "peak_weld": 11.202689191695056,
-  "attach_mm": 4.249136318595565,
-  "attach_deg": 0.039309954461970234,
-  "release_mm": 0.3795999812681019,
-  "final_mm": 0.37405234043696767
+  "steps": 164,
+  "peak_wall": 4.715326309769556,
+  "peak_weld": 11.431038315698922,
+  "attach_mm": 4.201460859100168,
+  "attach_deg": 0.03965358218913594,
+  "release_mm": 0.04063472522186905,
+  "final_mm": 0.043712930468757204
  },
  {
   "seed": 3076,
@@ -117,13 +117,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 170,
-  "peak_wall": 5.1607675929540155,
-  "peak_weld": 11.188407691433119,
-  "attach_mm": 4.250864509777034,
-  "attach_deg": 0.0354521248071638,
-  "release_mm": 0.37920456193200325,
-  "final_mm": 0.3736617497633346
+  "steps": 163,
+  "peak_wall": 4.712665509841281,
+  "peak_weld": 11.27642974620342,
+  "attach_mm": 4.209498826470703,
+  "attach_deg": 0.03582450324512069,
+  "release_mm": 0.04042225657946793,
+  "final_mm": 0.04353091704416338
  },
  {
   "seed": 3077,
@@ -135,13 +135,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 181,
-  "peak_wall": 5.1808347741982725,
-  "peak_weld": 11.228944481616065,
-  "attach_mm": 4.265921851523934,
-  "attach_deg": 0.029632318833905727,
-  "release_mm": 0.3810747371597621,
-  "final_mm": 0.3755167358644837
+  "steps": 174,
+  "peak_wall": 4.713770729599859,
+  "peak_weld": 11.245298946515282,
+  "attach_mm": 4.220122147567817,
+  "attach_deg": 0.03051069715457569,
+  "release_mm": 0.040630309995599474,
+  "final_mm": 0.043726436303815855
  },
  {
   "seed": 3078,
@@ -153,13 +153,13 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 170,
-  "peak_wall": 5.176165814709593,
-  "peak_weld": 11.22064620998675,
-  "attach_mm": 4.2608604561475385,
-  "attach_deg": 0.034839132802095524,
-  "release_mm": 0.3798715112905214,
-  "final_mm": 0.37433226766229555
+  "steps": 162,
+  "peak_wall": 4.715895334096827,
+  "peak_weld": 11.395740397562443,
+  "attach_mm": 4.211956723458139,
+  "attach_deg": 0.03437714448772469,
+  "release_mm": 0.04099711321485145,
+  "final_mm": 0.0440679744923944
  },
  {
   "seed": 3079,
@@ -171,12 +171,12 @@
   "rack_touch": false,
   "off_target_touch": false,
   "arm_touched_panel": false,
-  "steps": 170,
-  "peak_wall": 5.171770949907873,
-  "peak_weld": 11.212301446824013,
-  "attach_mm": 4.258876282289876,
-  "attach_deg": 0.034062936895094695,
-  "release_mm": 0.3797380206580988,
-  "final_mm": 0.3741943193941483
+  "steps": 163,
+  "peak_wall": 4.714499192307773,
+  "peak_weld": 11.342952267562705,
+  "attach_mm": 4.211682150065528,
+  "attach_deg": 0.03470677184886393,
+  "release_mm": 0.04061437214366246,
+  "final_mm": 0.043699185372262965
  }
 ]

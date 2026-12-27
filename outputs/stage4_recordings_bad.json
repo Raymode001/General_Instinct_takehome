@@ -1,0 +1,342 @@
+[
+ {
+  "seed": 10100,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 14.1,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 0.95 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 0.95 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10101,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 15.1,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.7 s a joint would need 2.5x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.6 s a joint would need 1.6x its top speed"
+  }
+ },
+ {
+  "seed": 10102,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 22.416666666666668,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.38 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.38 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10103,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 20.9,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 2.2 s a joint would need 3.6x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 2.2 s a joint would need 1.9x its top speed"
+  }
+ },
+ {
+  "seed": 10104,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 18.216666666666665,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 2.00 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 2.00 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10105,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 16.5,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.4 s a joint would need 1.0x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.4 s a joint would need 1.2x its top speed"
+  }
+ },
+ {
+  "seed": 10106,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 12.7,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 2.00 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 2.00 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10107,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 23.25,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.5 s a joint would need 1.4x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.5 s a joint would need 2.4x its top speed"
+  }
+ },
+ {
+  "seed": 10108,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 21.85,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.28 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.28 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10109,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 18.116666666666667,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.6 s a joint would need 1.2x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.6 s a joint would need 1.0x its top speed"
+  }
+ },
+ {
+  "seed": 10110,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 25.516666666666666,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.68 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.68 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10111,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 12.533333333333333,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.1 s a joint would need 1.1x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.1 s a joint would need 1.1x its top speed"
+  }
+ },
+ {
+  "seed": 10112,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 25.083333333333332,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.43 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.43 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10113,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 18.733333333333334,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.7 s a joint would need 1.2x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.7 s a joint would need 1.0x its top speed"
+  }
+ },
+ {
+  "seed": 10114,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 14.483333333333333,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.98 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.98 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10115,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 20.383333333333333,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.5 s a joint would need 1.0x its top speed"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 1.5 s the arm stays 3 mm / 0.0 deg short"
+  }
+ },
+ {
+  "seed": 10116,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 20.066666666666666,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 0.92 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 0.92 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10117,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 21.633333333333333,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 3.2 s the arm stays 6 mm / 1.7 deg short"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 3.2 s the arm stays 4 mm / 1.1 deg short"
+  }
+ },
+ {
+  "seed": 10118,
+  "group": "recordings_bad",
+  "spoil": "tracking_lost",
+  "status": "rejected",
+  "seconds": 16.85,
+  "corrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.08 s (limit 0.5 s)"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "tracking_lost",
+   "detail": "no tracking for 1.08 s (limit 0.5 s)"
+  }
+ },
+ {
+  "seed": 10119,
+  "group": "recordings_bad",
+  "spoil": "out_of_reach",
+  "status": "rejected",
+  "seconds": 22.9,
+  "corrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 2.7 s the arm stays 4 mm / 0.9 deg short"
+  },
+  "uncorrected": {
+   "status": "rejected",
+   "reason": "out_of_reach",
+   "detail": "at 2.7 s the arm stays 3 mm / 0.4 deg short"
+  }
+ }
+]

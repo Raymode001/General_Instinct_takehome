@@ -1,0 +1,4 @@
+all_effects                {'success': 11, 'weld_broken at wall torque': 9, 'timeout, never released': 8, 'weld_broken at rack torque': 6, 'wall_force at wall': 6}
+no_sway                    {'success': 35, 'timeout, never released': 5}
+no_reading_error           {'success': 19, 'weld_broken at wall torque': 9, 'weld_broken at rack torque': 6, 'timeout, never released': 3, 'wall_force at wall': 3}
+no_sway_no_reading_error   {'success': 38, 'timeout, never released': 2}

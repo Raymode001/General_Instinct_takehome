@@ -1,0 +1,242 @@
+{
+ "10000": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10001": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10002": {
+  "all_effects": "timeout, never released",
+  "no_sway": "timeout, never released",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10003": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10004": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10005": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10006": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10007": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10008": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10009": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10010": {
+  "all_effects": "timeout, never released",
+  "no_sway": "success",
+  "no_reading_error": "timeout, never released",
+  "no_sway_no_reading_error": "success"
+ },
+ "10011": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "timeout, never released",
+  "no_sway_no_reading_error": "success"
+ },
+ "10012": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10013": {
+  "all_effects": "timeout, never released",
+  "no_sway": "timeout, never released",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "timeout, never released"
+ },
+ "10014": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10015": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10016": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10017": {
+  "all_effects": "timeout, never released",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "timeout, never released"
+ },
+ "10018": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10019": {
+  "all_effects": "timeout, never released",
+  "no_sway": "success",
+  "no_reading_error": "timeout, never released",
+  "no_sway_no_reading_error": "success"
+ },
+ "10020": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "wall_force at wall",
+  "no_sway_no_reading_error": "success"
+ },
+ "10021": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10022": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10023": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10024": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10025": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10026": {
+  "all_effects": "timeout, never released",
+  "no_sway": "timeout, never released",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10027": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10028": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "wall_force at wall",
+  "no_sway_no_reading_error": "success"
+ },
+ "10029": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10030": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10031": {
+  "all_effects": "timeout, never released",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10032": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at wall torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10033": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10034": {
+  "all_effects": "success",
+  "no_sway": "success",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10035": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ },
+ "10036": {
+  "all_effects": "timeout, never released",
+  "no_sway": "timeout, never released",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10037": {
+  "all_effects": "weld_broken at wall torque",
+  "no_sway": "timeout, never released",
+  "no_reading_error": "success",
+  "no_sway_no_reading_error": "success"
+ },
+ "10038": {
+  "all_effects": "wall_force at wall",
+  "no_sway": "success",
+  "no_reading_error": "wall_force at wall",
+  "no_sway_no_reading_error": "success"
+ },
+ "10039": {
+  "all_effects": "weld_broken at rack torque",
+  "no_sway": "success",
+  "no_reading_error": "weld_broken at rack torque",
+  "no_sway_no_reading_error": "success"
+ }
+}
