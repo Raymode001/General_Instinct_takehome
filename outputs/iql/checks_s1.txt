@@ -1,0 +1,43 @@
+Training seed 1. 318885 moves, 50100 of them near the wall (panel held, within 30 mm). Reward scale 1/40, weight cap 20.
+
+=== expectile 0.7
+1. Range of scores, in points
+  possible -45 to 110 | collected in the data -37.8 to 99.9
+  V: -63.8 to 127.4, outside the possible range 0.047%; link with the points really collected 0.65
+  Q: -64.1 to 132.1, outside the possible range 0.050%; link with the points really collected 0.66
+  V in runs that succeed 57.7 (collected 62.6), in runs that fail 32.4 (collected -11.8)
+  --- beta 3
+2. Mean weight near the wall, by the panel's tilt after the move
+  0-0.25 deg: 1.03 (24538) | 0.25-0.5 deg: 0.97 (14571) | 0.5-1 deg: 0.98 (8107) | 1- deg: 0.98 (2884)
+  already tilted over 0.5 deg: moves that straighten by over 0.02 deg 0.98 (2946), moves that tilt further 0.93 (664)
+3. Spread of the weights
+  percentiles 5/25/50/75/95: 0.82 / 0.95 / 1.00 / 1.04 / 1.15; at the cap 0.00%
+  the top 1 % of moves carry 2% of all weight; as if 96% of the moves counted equally
+  --- beta 10
+2. Mean weight near the wall, by the panel's tilt after the move
+  0-0.25 deg: 1.24 (24538) | 0.25-0.5 deg: 0.98 (14571) | 0.5-1 deg: 1.08 (8107) | 1- deg: 1.18 (2884)
+  already tilted over 0.5 deg: moves that straighten by over 0.02 deg 1.29 (2946), moves that tilt further 0.96 (664)
+3. Spread of the weights
+  percentiles 5/25/50/75/95: 0.51 / 0.84 / 1.00 / 1.15 / 1.58; at the cap 0.11%
+  the top 1 % of moves carry 7% of all weight; as if 59% of the moves counted equally
+
+=== expectile 0.9
+1. Range of scores, in points
+  possible -45 to 110 | collected in the data -37.8 to 99.9
+  V: -276.8 to 8720.7, outside the possible range 99.563%; link with the points really collected -0.17
+  Q: -382.2 to 8243.0, outside the possible range 98.115%; link with the points really collected -0.17
+  V in runs that succeed 288.2 (collected 62.6), in runs that fail 387.3 (collected -11.8)
+  --- beta 3
+2. Mean weight near the wall, by the panel's tilt after the move
+  0-0.25 deg: 0.31 (24538) | 0.25-0.5 deg: 0.37 (14571) | 0.5-1 deg: 0.30 (8107) | 1- deg: 0.44 (2884)
+  already tilted over 0.5 deg: moves that straighten by over 0.02 deg 0.50 (2946), moves that tilt further 0.93 (664)
+3. Spread of the weights
+  percentiles 5/25/50/75/95: 0.02 / 0.29 / 0.60 / 0.85 / 1.25; at the cap 0.17%
+  the top 1 % of moves carry 11% of all weight; as if 30% of the moves counted equally
+  --- beta 10
+2. Mean weight near the wall, by the panel's tilt after the move
+  0-0.25 deg: 0.15 (24538) | 0.25-0.5 deg: 0.61 (14571) | 0.5-1 deg: 0.23 (8107) | 1- deg: 0.43 (2884)
+  already tilted over 0.5 deg: moves that straighten by over 0.02 deg 0.59 (2946), moves that tilt further 1.24 (664)
+3. Spread of the weights
+  percentiles 5/25/50/75/95: 0.00 / 0.02 / 0.18 / 0.58 / 2.09; at the cap 0.97%
+  the top 1 % of moves carry 28% of all weight; as if 9% of the moves counted equally

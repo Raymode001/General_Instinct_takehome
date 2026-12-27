@@ -9,17 +9,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from drywall_sim.evaluate import carry_moves as moves, swing
 from drywall_sim.task import DrywallTask
 
 OUT = ROOT / "outputs/offline"
 FINAL = [f"bc2/corrections_a1_noprev_s{k}" for k in range(3)]
-
-
-def moves(obs, act):
-    """Commanded move (mm per step) in the middle of the carry: panel held, away from rack and wall."""
-    d = np.linalg.norm(obs[:len(act), :3], axis=1)
-    on = np.flatnonzero((obs[:len(act), 18] > 0.5) & (d > 0.15) & (d < 0.55))
-    return np.linalg.norm(act[on, :3], axis=1) * 25 if len(on) else np.array([])
 
 
 def run(job):
@@ -44,17 +38,6 @@ def run(job):
         while task.ending is None:
             obs = task.step(p.act(obs))[0]
     return who, seed, np.array(O), np.array(A)
-
-
-def swing(m):
-    """(typical low-to-high range in mm, strongest rhythm in seconds) after removing the slow trend."""
-    if len(m) < 24:
-        return None
-    k = np.ones(21) / 21
-    x = m - np.convolve(np.pad(m, 10, mode="edge"), k, "valid")
-    f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 256))
-    freq = np.fft.rfftfreq(256, 0.1)
-    return np.percentile(x, 95) - np.percentile(x, 5), 1 / freq[np.argmax(f * (freq > 0.2))]
 
 
 if __name__ == "__main__":

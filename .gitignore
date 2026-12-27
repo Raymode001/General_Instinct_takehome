@@ -19,3 +19,6 @@ outputs/stage4_gap_check_*.json
 
 # raw new runs, before they are put into the dataset (remade by scripts/make_offline.py)
 data/offline/build/
+
+# stage 7: value estimates for every step (remade by scripts/train_offline.py critic:TAU:SEED)
+policies/iql/judged_*.npz

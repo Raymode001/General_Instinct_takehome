@@ -10,24 +10,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from drywall_sim.evaluate import panel_in_target
 from drywall_sim.offline_data import KINDS, checksum, load_offline, load_runs
 
 OUT = ROOT / "outputs/offline"
 NAMES = dict(A_stage4="A stage 4 replays", A_more="A MORE", A_corrections="A CORRECTIONS", B="B noisy BC", C="C varied script", D="D rescues")
 GRID = np.arange(1.0, 40.5, 1.0)      # mm still to go to flush
-
-
-def rot(x):
-    a, b = x[..., :3], x[..., 3:]
-    return np.stack([a, b, np.cross(a, b)], -1)
-
-
-def panel_in_target(obs):
-    """(position mm, tilt deg) of the panel seen from the target. z points into the wall, 0 = flush."""
-    Rt, Rp = rot(obs[:, 3:9]), rot(obs[:, 12:18])
-    p = obs[:, :3] + np.einsum("nij,nj->ni", Rt, obs[:, 9:12])
-    R = Rt @ Rp
-    return p * 1e3, np.rad2deg(np.arccos(np.clip(R[:, 2, 2], -1, 1)))
 
 
 def approach(d, runs):

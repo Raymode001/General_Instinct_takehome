@@ -24,6 +24,7 @@ GROUPS = {
     # Later stages.
     "training": [*range(20000, 22000)],                # simulator data for offline RL
     "validation": [*range(30000, 30100)],              # choosing models and settings
+    "validation_2": [*range(31000, 31100)],            # stage 7: fresh ones, the first were used too often
     "final_test": [*range(40000, 40100)],              # stage 8 only
 }
 MAY_TRAIN_ON = ("recordings", "recordings_more", "offline", "training")

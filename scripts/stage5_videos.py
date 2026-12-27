@@ -15,7 +15,7 @@ from drywall_sim.evaluate import rollout
 from drywall_sim.task import DrywallTask
 
 
-def video(name, seed, out, label):
+def video(name, seed, out, label, folder="policies/bc2"):
     task, frames, S = DrywallTask(), [], 640
     fonts, opt = [ImageFont.load_default(x) for x in (17, 15)], mujoco.MjvOption()
     opt.geomgroup[3] = 0
@@ -31,7 +31,7 @@ def video(name, seed, out, label):
             d.text((10, S + 44), f"t = {task.steps*0.1:4.1f} s  |  {state}  |  to grab point {task.sim.grab_error()[0]*1e3:4.0f} mm\n"
                    f"commanded move {np.linalg.norm(a[:3])*25:4.1f} mm per step  |  wall {info['wall_force_peak']:4.1f} N", fill="white", font=fonts[1])
             frames.append(np.asarray(canvas))
-        res = rollout(task, Policy(ROOT / f"policies/bc2/{name}.pt"), seed, on)
+        res = rollout(task, Policy(ROOT / folder / f"{name}.pt"), seed, on)
     imageio.mimwrite(out, frames + frames[-1:] * 15, fps=10, quality=8, macro_block_size=8)
     print(out.name, name, seed, res["cause"], f"{res['final_mm']:.1f} mm, {res['peak_wall']:.1f} N")
     Image.fromarray(frames[len(frames) // 2]).save(sys.argv[1] + f"/{out.stem}.png")
