@@ -1,4 +1,4 @@
-# Drywall placement: simulator, task synthetic UMI recordings and cloning (stages 1-5)
+# Drywall placement: simulator, task, synthetic UMI recordings and cloning (stages 1-5)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
 Reasons for the choices: [DECISIONS.md](DECISIONS.md).

@@ -16,20 +16,20 @@ from drywall_sim.task import DrywallTask
 
 
 def video(name, seed, out, label):
-    task, frames, S = DrywallTask(), [], 480
-    fonts, opt = [ImageFont.load_default(x) for x in (18, 15)], mujoco.MjvOption()
+    task, frames, S = DrywallTask(), [], 640
+    fonts, opt = [ImageFont.load_default(x) for x in (17, 15)], mujoco.MjvOption()
     opt.geomgroup[3] = 0
     with mujoco.Renderer(task.sim.m, S, S) as r:
         def on(info):
-            canvas = Image.new("RGB", (2 * S, S + 72), "#191919")
-            for j, cam in enumerate(("overview", "wrist")):
+            canvas = Image.new("RGB", (S, S + 96), "#191919")
+            for j, cam in enumerate(("overview",)):
                 r.update_scene(task.sim.d, cam, opt)
                 canvas.paste(Image.fromarray(r.render()), (j * S, 36))
             d, a = ImageDraw.Draw(canvas), task.prev_action
             state = info["ending"] or ("held by fixture" if info["fixture_on"] else "attached" if task.sim.weld.active else "not attached")
             d.text((10, 8), label, fill="white", font=fonts[0])
-            d.text((10, S + 44), f"t = {task.steps*0.1:4.1f} s  |  {state}  |  to grab point {task.sim.grab_error()[0]*1e3:4.0f} mm  |  commanded move "
-                   f"{np.linalg.norm(a[:3])*25:4.1f} mm per step  |  wall {info['wall_force_peak']:4.1f} N", fill="white", font=fonts[1])
+            d.text((10, S + 44), f"t = {task.steps*0.1:4.1f} s  |  {state}  |  to grab point {task.sim.grab_error()[0]*1e3:4.0f} mm\n"
+                   f"commanded move {np.linalg.norm(a[:3])*25:4.1f} mm per step  |  wall {info['wall_force_peak']:4.1f} N", fill="white", font=fonts[1])
             frames.append(np.asarray(canvas))
         res = rollout(task, Policy(ROOT / f"policies/bc/{name}.pt"), seed, on)
     imageio.mimwrite(out, frames + frames[-1:] * 15, fps=10, quality=8, macro_block_size=8)
