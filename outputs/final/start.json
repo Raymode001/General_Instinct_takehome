@@ -1,0 +1,30 @@
+{
+ "commit": "d229f46923835a22fe3aae9bf3c9e14539f62161",
+ "unlocked": "2026-12-27 17:30:34 -0500",
+ "starts": [
+  40000,
+  40099
+ ],
+ "policies": {
+  "bc_all_data_s1.pt": "6ee9ff1932085acfedc35700bb905e92429185c3f95ad1aab643fa86762a365f",
+  "bc_all_data_s2.pt": "c9fcf6a897c54637827c5434bd11e4b2b535820ee6182e1fed3d015518e3fa2b",
+  "bc_all_data_s3.pt": "afd6f2dfdfb70f2199989734ee00e07dd7cb521ca0d17549a9ca9d43961cddb3",
+  "bc_successes_s1.pt": "b0ce7f45d725c35b914119928cc61a7ae1ee92413aabee65ab25853d1417b311",
+  "bc_successes_s2.pt": "cfaee58b0ccbba0f213888c338e1fcf5b419480ac2a61065dd01127fccc3e5d0",
+  "bc_successes_s3.pt": "46afc2c14f40a14ce1f4bcff343382c5c32b123661b390bbe0fb713d6a6bda5c",
+  "bc_unchanged_s1.pt": "3b727ac9f3f01d7d76cec548f125f078f3737503a556933aeb6775ece0410fdb",
+  "bc_unchanged_s2.pt": "9311ecba3c98741b16ec5764a4a9f2636a3652e6ed1114b35e34bfb0119f7168",
+  "bc_unchanged_s3.pt": "f0d443fe5033e9e9608f3897dfc892f1a7535282df3112e46be8f7e98ea79362",
+  "iql_s1.pt": "852f57438ab078af99661ed9c05a5ff134d74f5b143e5e0c073cdee1dff36321",
+  "iql_s2.pt": "7d6100605b61e6b63ac92c967d6588489f3f8845f4db3908ab2155b6833583fb",
+  "iql_s3.pt": "f56c83acbc234284ce0a3c87f462b71ccbfb99eaf40e4cb46b558e0a39f703c8"
+ },
+ "sessions": [
+  {
+   "began": "2026-12-27 17:30:34 -0500",
+   "ended": "2026-12-27 17:44:41 -0500",
+   "runs": 1300,
+   "crashed": []
+  }
+ ]
+}

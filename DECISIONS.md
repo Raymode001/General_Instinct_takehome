@@ -334,7 +334,33 @@ Seed 1 chose the settings, so it is optimistic. On seeds 2 and 3 alone: 9.5 / 11
 
 # Stage 8: final test
 
-FINAL_RESULTS
+**Run once on 2026-12-27, unlocked 17:30:34 (UTC-5) at commit `d229f46923835a22fe3aae9bf3c9e14539f62161`.** 1,300 runs in 14 minutes, one session, no crash.
+Everything: `outputs/final/report.md`, chart `results.png`, single runs `runs.jsonl`.
+
+| Placed of 100 | seed 1 | seed 2 | seed 3 | average | 95 % interval |
+|---|---|---|---|---|---|
+| BC checkpoint | 0 | 3 | 9 | 4.0 | 0 to 15 |
+| BC all data | 17 | 4 | 22 | 14.3 | 0 to 37 |
+| BC successes | 33 | 46 | 11 | 30.0 | 0 to 74 |
+| IQL | 31 | 24 | 14 | 23.0 | 3 to 44 |
+| Scripted expert, exact information | | | | 100 | 96 to 100 |
+
+| Difference in points | average | 95 % interval |
+|---|---|---|
+| IQL minus BC checkpoint | +19 | -12 to +50 |
+| IQL minus BC all data | +9 | -28 to +45 |
+| IQL minus BC successes | -7 | -40 to +26 |
+
+**What this shows**
+
+- **No pair can be told apart.** All three intervals include 0. IQL placed more than its BC checkpoint for all three seeds (+31, +21, +5), which
+  points to an improvement but does not prove it with three seeds.
+- **No sign that IQL helps beyond cloning the successful runs.** That simpler method had the higher average.
+- The seed matters as much as the method: BC successes gives 33, 46 and 11. More training seeds would narrow the intervals; more starts would not.
+- The task itself is solvable from every start (expert 100 of 100). The policies fail mostly at the wall, where the weld breaks. IQL breaks it less
+  often (20 against 33 for BC successes) but runs out of time at the wall more often (13 against 4).
+- Every placement was clean. The arm or tool never hit anything; all force and touch violations are by the panel.
+- Averages moved from stage 7's validation starts to here: BC checkpoint 6 to 4, all data 16 to 14, successes 26 to 30, IQL 27 to 23.
 
 **Rules fixed before the first run**
 
@@ -362,3 +388,4 @@ FINAL_RESULTS
 | Several replays of one recording never end up on both sides of a split | BC loads one method only. The offline dataset is split by starting seed; tested |
 | The offline dataset holds no stopping, validation, final test or converter-check starts | Tested for every run; new runs have their own seeds (`offline`) |
 | Stage 7 policies are chosen on their own 100 new starts (`validation_2`), and those runs are never saved for training | `tests/test_14_iql.py`: no overlap with any group or the dataset; every evaluation file holds only these starts; training reads only the locked `train` part. IQL had 8 candidates driven (4 settings trained), each continued BC 4, so IQL had more chances to look good. Seed 1 numbers are the ones chosen on and therefore optimistic |
+| The final starts were used once, after everything was frozen | `tests/test_15_final.py`: they appear in no other data or result file; each policy ran exactly once per start; policy checksums before, after and in the stage 7 lock are equal. Nothing was trained, tuned or changed afterwards. Before the test, the lock itself was tested with final seeds, but no run was started. The four videos repeat runs already counted, with the same result |

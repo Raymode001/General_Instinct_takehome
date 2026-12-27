@@ -1,56 +1,105 @@
-# Drywall placement: simulator, task, synthetic UMI recordings cloning, offline data and offline RL (stages 1-7)
+# Drywall placement: simulator, synthetic UMI recordings, cloning, offline RL and final test
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
-Where things stand: [STATUS.md](STATUS.md). Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
-## Run it (Windows, developed on Python 3.11.3)
+![Panels placed in the final test](outputs/final/results.png)
+
+On 100 new starts, cloning the successful runs placed 30 on average, IQL 23, cloning all data 14 and the first cloned policy 4.
+With three training seeds each, the 95 % intervals are too wide to tell IQL apart from any of the others.
+All numbers: [outputs/final/report.md](outputs/final/report.md). Where things stand: [STATUS.md](STATUS.md).
+Reasons for the choices: [DECISIONS.md](DECISIONS.md).
+
+## Install (Windows, developed on Python 3.11.3, no GPU needed)
 
 ```
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-.venv\Scripts\python scripts\reach_check.py     # can the arm do the whole path?
 .venv\Scripts\python -m pytest -n 6             # all tests, a few minutes
+```
+
+Scripts that drive the robot use 6 processes. On a laptop, plug it in and keep it awake: on battery it ran at half speed.
+
+## Reproduce each stage
+
+All data, policies and results are already in the repository, so every stage can also be run on its own. To remake a saved
+set from nothing, first delete it (`data/corrections`, `LOCK.json` in `data/offline` or `policies/stage7`); scripts refuse
+to overwrite locked files. Driving a saved policy repeats exactly on the same computer. Retraining on another processor may
+give slightly different policies, so use the saved ones to check the reported numbers.
+
+**Stages 1-3, simulator, task and scripted expert**
+
+```
+.venv\Scripts\python scripts\reach_check.py     # can the arm do the whole path?
+.venv\Scripts\python -m pytest -n 6 tests\test_1_resets.py tests\test_2_reach.py tests\test_3_script.py tests\test_4_weld.py tests\test_5_ranking.py tests\test_6_task_script.py tests\test_7_endings.py
 .venv\Scripts\python scripts\report.py          # the numbers from that test run
 .venv\Scripts\python scripts\make_video.py      # outputs\test3_scripted_placement.mp4
 ```
 
-Stage 4 (about 15 minutes):
+**Stage 4, synthetic hand-held recordings** (about 15 minutes)
 
 ```
 .venv\Scripts\python scripts\make_umi_dataset.py recordings_bad recordings_high_error recordings
 .venv\Scripts\python scripts\replay_dataset.py                 # four methods, 100 recordings each
-.venv\Scripts\python scripts\stage4_gap_check.py blind         # lost movement; also recover_steady
+.venv\Scripts\python scripts\stage4_gap_check.py blind         # lost movement
+.venv\Scripts\python scripts\stage4_gap_check.py recover_steady
 .venv\Scripts\python scripts\stage4_report.py
 .venv\Scripts\python scripts\stage4_figures.py
+.venv\Scripts\python scripts\converter_check.py                # 50 new recordings
 ```
 
-Stage 5, behavioural cloning (policy files are in `policies/bc`):
+The size of the hand movement was measured once in real recordings (see "External" below). Only needed to repeat that:
+`scripts\measure_umi.py FOLDER`.
+
+**Stage 5, behavioural cloning.** Names are VERSION:TRAINING SEED, then SET:VERSION:TRAINING SEED.
 
 ```
-.venv\Scripts\python scripts\train_bc.py a1_prev:0 a1_noprev:0 a8_prev:0 a8_noprev:0    # VERSION:TRAINING SEED
-.venv\Scripts\python scripts\evaluate_bc.py a1_prev_s0                                 # 100 validation starts
+.venv\Scripts\python scripts\train_bc.py a1_prev:0 a1_prev:1 a1_prev:2 a8_prev:0 a8_prev:1 a8_prev:2 a1_noprev:0 a8_noprev:0
+.venv\Scripts\python scripts\evaluate_bc.py a1_prev_s0 a1_prev_s1 a1_prev_s2 a8_prev_s0 a8_prev_s1 a8_prev_s2 a1_noprev_s0 a8_noprev_s0
 .venv\Scripts\python scripts\stage5_report.py
-```
 
-Second round (the sets are saved; `make_corrections.py` and `make_more.py` remake them):
-
-```
-.venv\Scripts\python scripts\train_bc2.py corrections:a1_noprev:2                      # SET:VERSION:TRAINING SEED
-.venv\Scripts\python scripts\evaluate_bc.py --round2 corrections_a1_noprev_s2
+.venv\Scripts\python scripts\make_corrections.py
+.venv\Scripts\python scripts\make_more.py
+.venv\Scripts\python scripts\train_bc2.py corrections:a1_noprev:0 corrections:a1_noprev:1 corrections:a1_noprev:2
+.venv\Scripts\python scripts\evaluate_bc.py --round2 corrections_a1_noprev_s0 corrections_a1_noprev_s1 corrections_a1_noprev_s2
 .venv\Scripts\python scripts\stage5_round2_report.py
 ```
 
-Stage 6, offline dataset (locked in `data/offline`; to rebuild it, delete `LOCK.json` first):
+The second round also compared the versions `a1_prev` (seeds 0-2), `a8_prev` and `a8_noprev` (seed 0), and the set `more`
+in all the same versions; use the same two commands with those names.
+
+**Stage 6, offline dataset**
 
 ```
-.venv\Scripts\python scripts\make_offline.py B      # also C, D, and the extra runs C2, D2
+.venv\Scripts\python scripts\save_failed_corrections.py
+.venv\Scripts\python scripts\make_offline.py B                 # then the same with C, D, C2 and D2
 .venv\Scripts\python scripts\build_offline.py
 .venv\Scripts\python scripts\offline_report.py
-.venv\Scripts\python scripts\train_offline.py critic:0.7:1          # stage 7; then checks, policies, driving, report
-.venv\Scripts\python scripts\iql_checks.py 1
-.venv\Scripts\python scripts\train_offline.py all:1 success:1 iql:0.7:10:1
-.venv\Scripts\python scripts\evaluate_iql.py iql/iql_t0.7_b10_s1_c3
+```
+
+**Stage 7, offline RL and continued cloning.** Critics take about 20 minutes, the rest a few minutes per command.
+
+```
+.venv\Scripts\python scripts\train_offline.py critic:0.7:1 critic:0.9:1 critic:0.7:2 critic:0.7:3
+.venv\Scripts\python scripts\iql_checks.py 1                   # also 2 and 3
+.venv\Scripts\python scripts\train_offline.py all:1 all:2 all:3 success:1 success:2 success:3
+.venv\Scripts\python scripts\train_offline.py iql:0.7:3:1 iql:0.7:10:1 iql:0.9:3:1 iql:0.9:10:1 iql:0.7:10:2 iql:0.7:10:3
+.venv\Scripts\python scripts\evaluate_iql.py bc2/corrections_a1_noprev_s0 bc2/corrections_a1_noprev_s1 bc2/corrections_a1_noprev_s2
+.venv\Scripts\python scripts\evaluate_iql.py iql/all_s1_c1 iql/all_s1_c2 iql/all_s1_c3 iql/all_s1_c4 iql/success_s1_c1 iql/success_s1_c2 iql/success_s1_c3 iql/success_s1_c4
+.venv\Scripts\python scripts\evaluate_iql.py iql/iql_t0.7_b10_s1_c1 iql/iql_t0.7_b10_s1_c3      # and the other iql_t0.7 files of seed 1
+.venv\Scripts\python scripts\stage7_report.py select
+.venv\Scripts\python scripts\evaluate_iql.py iql/all_s2_c3 iql/all_s3_c3 iql/success_s2_c3 iql/success_s3_c3 iql/iql_t0.7_b10_s2_c3 iql/iql_t0.7_b10_s3_c3
 .venv\Scripts\python scripts\stage7_report.py report
+.venv\Scripts\python scripts\stage7_freeze.py
+```
+
+**Stage 8, final test.** It was run once, on 2026-12-27. `run` does nothing more while the results are there; the report
+reads the saved results.
+
+```
+.venv\Scripts\python scripts\final_evaluation.py rehearse 6    # validation starts, must repeat stage 7
+.venv\Scripts\python scripts\final_evaluation.py run
+.venv\Scripts\python scripts\final_report.py
+.venv\Scripts\python scripts\final_evaluation.py videos FOLDER_FOR_STILLS
 ```
 
 ## Files
@@ -77,8 +126,10 @@ Stage 6, offline dataset (locked in `data/offline`; to rebuild it, delete `LOCK.
 | `drywall_sim/bc.py`, `evaluate.py` | Cloning: data split, scaling, training, policy files; running a policy and noting how far it got |
 | `drywall_sim/corrections.py` | Disturbed replays that show how to return to the path |
 | `drywall_sim/offline.py`, `offline_data.py` | How the offline runs are driven and recorded; loading the locked dataset |
+| `drywall_sim/iql.py` | Values, weights and policy training for stage 7 |
+| `scripts/final_evaluation.py`, `final_report.py` | The final test, and its table, intervals and chart |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set. Test 12: second round. Test 13: offline dataset. Test 14: IQL and the stage 7 comparison |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set. Test 12: second round. Test 13: offline dataset. Test 14: IQL and the stage 7 comparison. Test 15: final test |
 
 ## Simulator actions (stage 1)
 
@@ -152,17 +203,25 @@ solution so that the arm moves smoothly. It runs on a private copy of the robot.
   resulting jerk then breaks the weld.
 - The waypoint script reads the exact panel pose and wall force from the simulator.
 
-## External code
+## External code, models, data and assistants
 
-Robot model: `third_party/franka_emika_panda`, an unmodified subset of
-[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) at commit
-`0b8773ab17a2472e819ac366cd9f73d4df352435` (see its LICENSE). Written with an AI coding assistant.
+| What | Used for | Licence |
+|---|---|---|
+| [MuJoCo](https://mujoco.org/) 4.2.0 | Physics and pictures | Apache 2.0 |
+| Franka Emika Panda model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), commit `0b8773ab17a2472e819ac366cd9f73d4df352435`, an unmodified subset in `third_party/franka_emika_panda` | The robot arm | Apache 2.0, see its LICENSE |
+| [PyTorch](https://pytorch.org/) 2.16.0, CPU version | Training the networks | See its package |
+| NumPy, SciPy, Matplotlib, Pillow, ImageIO with FFmpeg, pytest, pytest-xdist; exact versions in `requirements.txt` | Numbers, charts, videos, tests | See each package |
+| "Cup Arrangement in the Wild", 200 randomly drawn recordings, from [umi-data.github.io](https://umi-data.github.io/) ([file](https://real.stanford.edu/umi/data/zarr_datasets/cup_in_the_wild.zarr.zip)) | Only to measure how people move their hands (tool path and grip width). **Nothing was trained on it and it is not included here.** Numbers: `outputs/umi_human_movement.json` | Listed as MIT |
 
-Hand movement was measured on 200 randomly drawn recordings of "Cup Arrangement in the Wild" (only tool path and grip
-width; nothing was trained on it and it is not included here):
+No pretrained model was used: all networks here start from random numbers and learn only from data made in this simulator.
+
+**Methods from papers, written here from scratch**
 
 - Chi, Xu, Pan, Cousineau, Burchfiel, Feng, Tedrake, Song: *Universal Manipulation Interface: In-The-Wild Robot
   Teaching Without In-The-Wild Robots*, RSS 2024, [arXiv:2402.10329](https://arxiv.org/abs/2402.10329)
-- Data: [cup_in_the_wild.zarr.zip](https://real.stanford.edu/umi/data/zarr_datasets/cup_in_the_wild.zarr.zip),
-  listed as MIT at [umi-data.github.io](https://umi-data.github.io/)
-- Script: `scripts/measure_umi.py`; numbers: `outputs/umi_human_movement.json`
+- Kostrikov, Nair, Levine: *Offline Reinforcement Learning with Implicit Q-Learning*, 2021,
+  [arXiv:2110.06169](https://arxiv.org/abs/2110.06169)
+
+**AI assistants.** I used an AI coding assistant, Claude Code (Anthropic), throughout: it wrote most of the code, tests and
+documents, ran the experiments and drafted the reports, following my instructions stage by stage. I set the goals, rules and
+limits and approved each stage. No AI model is part of the robot's policies.
