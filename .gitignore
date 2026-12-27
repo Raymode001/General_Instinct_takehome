@@ -16,3 +16,6 @@ Thumbs.db
 # the company's assignment brief, not ours to republish
 *Take-Home.pdf
 outputs/stage4_gap_check_*.json
+
+# raw new runs, before they are put into the dataset (remade by scripts/make_offline.py)
+data/offline/build/

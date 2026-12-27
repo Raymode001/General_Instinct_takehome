@@ -1,0 +1,44 @@
+Combined checksum 57b79995cfa3d37404268a0c20a6610db5eba9a502affb59f09356da0905ffba
+
+kind                  runs   steps  removed  placed  near miss  other fail  mean score
+A stage 4 replays       88   17093        0      66         18           4        70.2
+A MORE                 333   62331        0     264         42          27        75.7
+A CORRECTIONS          278   55008     3045     264          1          13        94.5
+B noisy BC             200   43946        0       1         32         167       -16.7
+C varied script        450   76315        0     213        224          13        34.3
+D rescues              479  104309        0     340         32         107        64.6
+all                   1828  359002     3045    1148        349         331        55.1
+
+near miss = touched the wall with the panel held, but not placed
+
+Causes per kind
+  A stage 4 replays: 66 success; 10 pressed the wall above 20 N; 8 time ran out: touched the wall, never flush for 0.3 s; 2 weld broke at the rack; 2 time ran out: never reached the wall
+  A MORE: 264 success; 32 pressed the wall above 20 N; 21 time ran out: never reached the wall; 9 time ran out: touched the wall, never flush for 0.3 s; 5 weld broke at the rack; 1 time ran out: never attached; 1 weld broke at the wall
+  A CORRECTIONS: 264 success; 10 time ran out: never reached the wall; 3 weld broke at the rack; 1 time ran out: touched the wall, never flush for 0.3 s
+  B noisy BC: 70 time ran out: never attached; 59 weld broke at the rack; 32 time ran out: never reached the wall; 25 weld broke at the wall; 5 pressed the wall above 20 N; 4 time ran out: attached, never lifted; 2 time ran out: touched the wall, never flush for 0.3 s; 2 weld broke in the air; 1 success
+  C varied script: 213 success; 115 weld broke at the wall; 62 pressed the wall above 20 N; 47 time ran out: touched the wall, never flush for 0.3 s; 12 time ran out: never reached the wall; 1 weld broke at the rack
+  D rescues: 340 success; 52 weld broke at the rack; 52 time ran out: never reached the wall; 21 weld broke at the wall; 6 pressed the wall above 20 N; 3 time ran out: touched the wall, never flush for 0.3 s; 3 weld broke in the air; 2 time ran out after release
+
+D by reason for the takeover
+  stuck before attaching: 120 runs, 120 placed
+  stuck on the rack: 46 runs, 46 placed
+  near the wall: 184 runs, 174 placed
+  run ended before any takeover: 129 runs, 0 placed
+
+Good and bad examples
+kind                 rack: got off  rack: weld broke or stuck  wall: placed  wall: touched, not placed
+A stage 4 replays               86                          2            66                         18
+A MORE                         327                          5           264                         42
+A CORRECTIONS                  275                          3           264                          1
+B noisy BC                      67                         63             1                         32
+C varied script                449                          1           213                        224
+D rescues                      427                         52           340                         32
+all                           1631                        126          1148                        349
+
+Split by starting seed: 1635 runs to train, 193 to check (40117 steps)
+Real endings 1552, time-outs 276, runs whose last step was removed 0
+
+One step before the first touch, median (placed / touched, not placed)
+  off to the side mm: 1.49 / 4.89
+  tilt deg: 0.16 / 1.00
+  speed mm/s: 4.57 / 7.93

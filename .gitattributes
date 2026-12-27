@@ -1,0 +1,2 @@
+# the dataset is locked by checksum: never touch its line endings
+data/offline/* -text

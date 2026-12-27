@@ -264,6 +264,37 @@ Average per 100 validation starts, 1 action (number of training seeds):
 
 (User) This was the last BC round.
 
+(User) Stage 5 accepted. Later comparisons use **all three training seeds** of the final BC version
+(`policies/bc2/corrections_a1_noprev_s0`, `s1`, `s2`: 0, 4 and 10 of 100), not only the luckiest one.
+
+# Stage 6: offline dataset
+
+**Locked:** `data/offline`, 1,828 runs, 359,002 steps. Checksums in `LOCK.json`; `offline_data.load_offline` refuses changed files.
+Numbers: `outputs/offline/report.txt`.
+
+**The BC policy's swing is not in the training data** (`outputs/offline/swing.txt`, `swing.png`). While carrying, the commanded move swings by
+2.7 mm in the training replays and 4.0 mm in the corrections, but by 12-13 mm in BC runs, about once a second. Only reading recorded
+observations, without driving, BC swings by 5.5 mm. So most of it arises when the policy reacts to its own movement. Not fixed, as asked.
+
+| # | Decision | Reason |
+|---|---|---|
+| 62 | (User) A: stage 4 replays of the final method, MORE and CORRECTIONS, failures included. High-error and bad recordings are not in it | All 699 were played again: rewards and observations identical to the saved ones. |
+| 63 | (User) B: 200 runs, the three final BC policies in turn, noise of 0.25-1 mm and 0.06-0.24 deg per step. The noisy action is the one saved | Noise size chosen by us; one size per run. |
+| 64 | (User) C: 300 script runs with wrong aims on purpose: depth -2 to 3 mm, tilt to 1.5 deg, sideways to 10 mm, final speed 2-20 mm/s; first lift 3 mm towards to 30 mm away from the rack, 10-60 mm up, 20 mm to either side, 30-120 mm/s. It does not stop when it feels the wall | |
+| 65 | (User) D: BC drives until trouble, then the script. Trouble: under 0.3 mm per step for 1 s or not attached after 10 s; attached for 1 s without lifting; or within a random 5-50 mm of the wall. The first two get a random delay of 0-2 s | |
+| 66 | At most 120 of the first 200 rescues are "stuck before attaching"; 106 more of that kind were made and dropped. 129 runs that ended before any takeover are kept, marked | Otherwise the rack and the wall would get few rescues. |
+| 67 | (User) 300 extra runs where good examples were fewest: the wall (273 placed in B, C and D). 150 C with depth 0-1.4 mm and tilt to 0.5 deg, 150 D taking over at the wall only | In the first C runs, 47 of 83 with under 0.5 deg tilt were placed, 2 of 114 with over 1 deg. For D, 1,477 starts were tried; those that did not get a takeover at the wall are not in the dataset. |
+| 68 | (User) Mass 0.8-1.2 kg and friction +/-20 % per run in B, C and D, in `runs.json`, not in the observation. The arm's controller still assumes 1 kg. A runs have 1 kg and normal friction | |
+| 69 | Pushed and stopped steps are removed. The jerk part of the reward compares with the previous action in the observation; right after a push it had been compared with the push | Otherwise the reward would depend on something the policy cannot see. |
+| 70 | `terminal` = success or failure; `timeout` = the clock ran out. Never both | After a time-out the task would have gone on, so learning must not treat it as an end. |
+| 71 | Split by starting seed, one tenth of the starts of each kind to `check` (193 runs), the rest to `train` | All copies of a recording stay together. |
+
+**Limits of the dataset**
+
+- Good and bad examples exist at both places, but bad ones at the rack come almost only from BC policies (B and D), hardly from the script.
+- 63 % of all runs are successes, mostly made with the script's or the converter's help. The BC policies alone place 1 of 200 here.
+- Rescues are driven by the script, which reads exact poses and wall force. The policy sees no force.
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |
@@ -276,4 +307,5 @@ Average per 100 validation starts, 1 action (number of training seeds):
 | The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved, with and without steady contacts |
 | Replay actions use only the plan, the robot's commanded pose and the step limits | Tested by moving the true panel and target: same actions |
 | Disturbed copies stay in their original run's group | Tested: `data/corrections` holds copies of the 66 training runs only, none of the 12 stopping runs |
-| Several replays of one recording never end up on both sides of a split | BC loads one method only; `load_all_runs` must be split by seed (to be checked in stage 6) |
+| Several replays of one recording never end up on both sides of a split | BC loads one method only. The offline dataset is split by starting seed; tested |
+| The offline dataset holds no stopping, validation, final test or converter-check starts | Tested for every run; new runs have their own seeds (`offline`) |

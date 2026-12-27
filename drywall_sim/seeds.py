@@ -19,12 +19,14 @@ GROUPS = {
     "converter_check": [*range(50000, 50050)],
     # Second BC round: extra ordinary recordings (the MORE set). Used in order until 264 have succeeded.
     "recordings_more": [*range(60000, 60400)],
+    # Stage 6: new runs for the offline dataset. B noisy BC, C varied script, D rescues.
+    "offline": [*range(70000, 73700)],
     # Later stages.
     "training": [*range(20000, 22000)],                # simulator data for offline RL
     "validation": [*range(30000, 30100)],              # choosing models and settings
     "final_test": [*range(40000, 40100)],              # stage 8 only
 }
-MAY_TRAIN_ON = ("recordings", "recordings_more", "training")
+MAY_TRAIN_ON = ("recordings", "recordings_more", "offline", "training")
 
 _FINAL = frozenset(GROUPS["final_test"])
 _FINAL_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "final_evaluation.py"
