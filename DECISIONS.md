@@ -295,6 +295,43 @@ observations, without driving, BC swings by 5.5 mm. So most of it arises when th
 - 63 % of all runs are successes, mostly made with the script's or the converter's help. The BC policies alone place 1 of 200 here.
 - Rescues are driven by the script, which reads exact poses and wall force. The policy sees no force.
 
+# Stage 7: offline RL with IQL
+
+IQL in short: V guesses how many points a situation is worth, Q how many a move in that situation is worth. Moves that Q rates above V
+get more weight when the policy copies the dataset. The policy never tries a move of its own during training.
+
+**Result: IQL is clearly better than unchanged BC, but not better than continuing BC on the successful runs.** Placed per 100 new starts (`validation_2`):
+
+| | seed 1 | seed 2 | seed 3 | average | spread |
+|---|---|---|---|---|---|
+| 1. BC unchanged | 0 | 7 | 12 | 6.3 | 6.0 |
+| 2. BC continued, all data | 24 | 7 | 16 | 15.7 | 8.5 |
+| 3. BC continued, successful runs only | 26 | 35 | 17 | 26.0 | 9.0 |
+| 4. IQL, expectile 0.7, beta 10 | 46 | 21 | 15 | 27.3 | 16.4 |
+
+Seed 1 chose the settings, so it is optimistic. On seeds 2 and 3 alone: 9.5 / 11.5 / 26 / 18. Full table: `outputs/iql/report.md`.
+
+**Checks before driving** (`outputs/iql/checks_s1.txt` to `s3`), expectile 0.7, beta 10:
+
+- Range: 0.05-0.07 % of the values are outside what is possible (-45 to 110), at worst -75 and 132. Runs that fail are rated too high: 32 on average, really -12.
+- Tilt near the wall: seed 1 gives the flattest moves the largest weight (1.24, over 1 degree 1.18). **Seeds 2 and 3 fail this check** (1.05 against 1.27; 0.99 against 1.09). Among panels already tilted, straightening moves do get more weight than tilting further, for all seeds (1.29/0.96, 1.15/0.91, 1.19/0.74).
+- Spread: as if 52-59 % of the moves counted equally, about 0.1 % at the cap. With beta 3 the weights are nearly all equal (96 %), so that setting is close to BC on all data.
+
+**Limits**
+
+- Results change a lot between checkpoints of the same run (IQL seed 1, share placed: 42, 2, 46, 4 %). Three seeds are too few to rank policies 3 and 4.
+- No policy is near a usable level. Main failure: the weld still breaks at the wall. The movement swing did not improve (13-15 mm).
+
+| # | Decision | Reason |
+|---|---|---|
+| 72 | (User) Four policies, same network and input scaling: BC unchanged; BC continued on all data; BC continued on successful runs; IQL on all data. Training seeds 1, 2, 3 start from BC checkpoints s0, s1, s2 | Continued BC shows what more data alone gives, without learned values. |
+| 73 | Trained policies: 40,000 steps, learning rate 0.0003, batch 256, Adam, checkpoints at 10, 20, 30 and 40 thousand | Same for all three. |
+| 74 | (User) IQL policy loss = BC loss of each move x its weight, nothing else. V and Q start from random numbers, two Q networks, lower value used, discount 0.995 | Tested. |
+| 75 | Rewards x 1/40; weights exp(beta x advantage) capped at 20; critics 100,000 steps; slow copy of Q follows by 0.005 per step. V and Q see all 31 observation numbers, the policy its usual 25 | 40 is the spread of the points collected in the dataset. All set before training. |
+| 76 | Time-outs keep their estimated future value; only real endings cut it off | (User) Tested. |
+| 77 | **Expectile 0.9 was trained but not driven.** Its V averaged 314 points at the end; at most 110 is possible | Decided before any IQL driving result. No bug found: data checked, and the critics find the exact answer of a tiny known problem. Likely reason: always leaning to the optimistic guess adds a small error per step, and runs that end by time-out have no real ending to correct it. Values were not capped, because that would only hide it. |
+| 78 | Checkpoint and setting chosen on training seed 1: most placed, then most reaching the wall, then the earlier one. Used unchanged for seeds 2 and 3 | Rule fixed before the runs. Six of the eight IQL candidates got only the first 50 starts: they had placed at most 12, the two leaders 24 and 27. Cut for lack of time. |
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |
@@ -309,3 +346,4 @@ observations, without driving, BC swings by 5.5 mm. So most of it arises when th
 | Disturbed copies stay in their original run's group | Tested: `data/corrections` holds copies of the 66 training runs only, none of the 12 stopping runs |
 | Several replays of one recording never end up on both sides of a split | BC loads one method only. The offline dataset is split by starting seed; tested |
 | The offline dataset holds no stopping, validation, final test or converter-check starts | Tested for every run; new runs have their own seeds (`offline`) |
+| Stage 7 policies are chosen on their own 100 new starts (`validation_2`), and those runs are never saved for training | `tests/test_14_iql.py`: no overlap with any group or the dataset; every evaluation file holds only these starts; training reads only the locked `train` part. IQL had 8 candidates driven (4 settings trained), each continued BC 4, so IQL had more chances to look good. Seed 1 numbers are the ones chosen on and therefore optimistic |

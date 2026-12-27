@@ -9,7 +9,7 @@ OUT = ROOT / "outputs/iql"
 
 if __name__ == "__main__":
     p = json.loads((OUT / "selection.json").read_text())["picked"]["iql"]
-    names = [f"{p['method']}_s{s}_c{p['checkpoint']}" for s in (1, 2, 3)]
+    names = [f"{p['method']}_s{s}_c{p['checkpoint']}" for s in (1, 2, 3) if (OUT / f"{p['method']}_s{s}_c{p['checkpoint']}.json").exists()]
     rows = [(n, r) for n in names for r in json.loads((OUT / f"{n}.json").read_text())]
     common = Counter(r["cause"] for _, r in rows if r["ending"] != "success").most_common(1)[0][0]
     good = next(((n, r["seed"]) for n, r in rows if r["ending"] == "success" and r["clean"]), None)

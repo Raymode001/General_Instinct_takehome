@@ -1,4 +1,4 @@
-# Drywall placement: simulator, task, synthetic UMI recordings cloning and offline data (stages 1-6)
+# Drywall placement: simulator, task, synthetic UMI recordings cloning, offline data and offline RL (stages 1-7)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
 Where things stand: [STATUS.md](STATUS.md). Reasons for the choices: [DECISIONS.md](DECISIONS.md).
@@ -46,6 +46,11 @@ Stage 6, offline dataset (locked in `data/offline`; to rebuild it, delete `LOCK.
 .venv\Scripts\python scripts\make_offline.py B      # also C, D, and the extra runs C2, D2
 .venv\Scripts\python scripts\build_offline.py
 .venv\Scripts\python scripts\offline_report.py
+.venv\Scripts\python scripts\train_offline.py critic:0.7:1          # stage 7; then checks, policies, driving, report
+.venv\Scripts\python scripts\iql_checks.py 1
+.venv\Scripts\python scripts\train_offline.py all:1 success:1 iql:0.7:10:1
+.venv\Scripts\python scripts\evaluate_iql.py iql/iql_t0.7_b10_s1_c3
+.venv\Scripts\python scripts\stage7_report.py report
 ```
 
 ## Files
@@ -73,7 +78,7 @@ Stage 6, offline dataset (locked in `data/offline`; to rebuild it, delete `LOCK.
 | `drywall_sim/corrections.py` | Disturbed replays that show how to return to the path |
 | `drywall_sim/offline.py`, `offline_data.py` | How the offline runs are driven and recorded; loading the locked dataset |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set. Test 12: second round. Test 13: offline dataset |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set. Test 12: second round. Test 13: offline dataset. Test 14: IQL and the stage 7 comparison |
 
 ## Simulator actions (stage 1)
 
