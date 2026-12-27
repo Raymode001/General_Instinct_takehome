@@ -140,6 +140,10 @@ replayed with each fix added in turn. Effect sizes, limits and seeds are unchang
   panel off again when the recorded retreat begins.
 - 2 on the rack, within one step of attaching. In 10000 the weld saw 65 N in the step it attached.
 
+**The last 20 mm before the wall come from the converter, not the human.** The straight line, its constant speed and the
+0.5 s rest are computed; the recording only supplies where the line starts, where it ends and how long it may take. A policy
+trained on this data learns that part from our code, not from a demonstration. (User) Approved with stage 4.
+
 **Cost of steady contacts:** the timing of the last 20 mm no longer follows the person. A clean path is up to 10.5 mm away
 from the original at the same moment, but within 0.96 mm when timing is ignored. The 1 mm test still checks the conversion
 without steady contacts and is unchanged; steady contacts have their own test.
