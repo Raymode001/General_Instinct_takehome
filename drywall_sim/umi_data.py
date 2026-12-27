@@ -61,3 +61,15 @@ def load_corrections(root=DATA / "corrections"):
             raise ValueError(f"{p} is in the wrong place")
         runs.append({k: f[k] for k in f.files})
     return runs
+
+
+def load_more(root=DATA / "more", failures=False):
+    """The MORE set: extra ordinary recordings, replayed like the first ones. Failures only on request (stage 6)."""
+    runs = []
+    for p in sorted(Path(root).glob("*.npz")):
+        f = np.load(p)
+        if group_of(int(f["seed"])) != "recordings_more" or p.stem != str(f["seed"]):
+            raise ValueError(f"{p} is in the wrong place")
+        if f["success"] or failures:
+            runs.append({k: f[k] for k in f.files})
+    return runs

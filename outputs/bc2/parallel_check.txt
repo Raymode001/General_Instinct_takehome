@@ -1,0 +1,3 @@
+8 logical cores, 6 processes
+same as one process, every number: True | same as the saved evaluation: True
+one process 26 s, 6 processes 12 s: 2.2 times faster

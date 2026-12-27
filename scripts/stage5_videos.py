@@ -1,4 +1,4 @@
-"""Stage 5 videos: one success and one typical failure, from validation starts."""
+"""Videos of one success and one typical failure of the final BC policy, from validation starts."""
 import json
 import sys
 from pathlib import Path
@@ -31,15 +31,16 @@ def video(name, seed, out, label):
             d.text((10, S + 44), f"t = {task.steps*0.1:4.1f} s  |  {state}  |  to grab point {task.sim.grab_error()[0]*1e3:4.0f} mm\n"
                    f"commanded move {np.linalg.norm(a[:3])*25:4.1f} mm per step  |  wall {info['wall_force_peak']:4.1f} N", fill="white", font=fonts[1])
             frames.append(np.asarray(canvas))
-        res = rollout(task, Policy(ROOT / f"policies/bc/{name}.pt"), seed, on)
+        res = rollout(task, Policy(ROOT / f"policies/bc2/{name}.pt"), seed, on)
     imageio.mimwrite(out, frames + frames[-1:] * 15, fps=10, quality=8, macro_block_size=8)
     print(out.name, name, seed, res["cause"], f"{res['final_mm']:.1f} mm, {res['peak_wall']:.1f} N")
     Image.fromarray(frames[len(frames) // 2]).save(sys.argv[1] + f"/{out.stem}.png")
 
 
 if __name__ == "__main__":
-    rows = lambda n: json.loads((ROOT / f"outputs/bc/{n}.json").read_text())
-    good = next(r["seed"] for r in rows("a8_prev_s0") if r["ending"] == "success")
-    bad = next(r["seed"] for r in rows("a1_prev_s0") if r["cause"] == "time ran out: never attached")
-    video("a8_prev_s0", good, ROOT / "outputs/bc/success.mp4", f"Success: 8-action version, start {good} (the main version has none)")
-    video("a1_prev_s0", bad, ROOT / "outputs/bc/typical_failure.mp4", f"Typical failure: main version, start {bad}")
+    name = "corrections_a1_noprev_s2"      # = policies/bc_final.pt
+    rows = json.loads((ROOT / f"outputs/bc2/{name}.json").read_text())
+    good = next(r["seed"] for r in rows if r["ending"] == "success" and r["clean"])
+    bad = next(r["seed"] for r in rows if r["cause"] == "weld broke at the wall")
+    video(name, good, ROOT / "outputs/bc2/success.mp4", f"Success: final BC policy, start {good}")
+    video(name, bad, ROOT / "outputs/bc2/typical_failure.mp4", f"Typical failure: final BC policy, start {bad}")

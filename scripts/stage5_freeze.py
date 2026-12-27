@@ -1,4 +1,8 @@
-"""Is the policy stuck because it copies its previous action? Diagnosis only. Main version, 3 training seeds."""
+"""Is the policy stuck because it copies its previous action? Diagnosis only, 20 validation starts per policy.
+
+stage5_freeze.py [bc2/NAME ...]   Default: the main version of round 1, 3 training seeds, plus numbers on its data.
+"""
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -16,7 +20,7 @@ from drywall_sim.umi_data import load_bc_runs
 def one(job):
     """Run until the policy has asked for under 0.2 mm per step for 2 s before attaching, then change one input."""
     name, seed = job
-    task, p, still = DrywallTask(), Policy(ROOT / f"policies/bc/{name}.pt"), 0
+    task, p, still = DrywallTask(), Policy(ROOT / f"policies/{name}.pt"), 0
     obs = task.reset(seed)
     p.reset()
     while task.ending is None and task.steps < 200:
@@ -33,13 +37,21 @@ def one(job):
 
 
 if __name__ == "__main__":
-    jobs = [(f"a1_prev_s{k}", s) for k in range(3) for s in GROUPS["validation"][:20]]
-    with ProcessPoolExecutor(5) as ex:
+    names = sys.argv[1:] or [f"bc/a1_prev_s{k}" for k in range(3)]
+    jobs = [(n, s) for n in names for s in GROUPS["validation"][:20]]
+    with ProcessPoolExecutor(6) as ex:
         rows = list(ex.map(one, jobs))
-    f = np.array([r[2:] for r in rows if r[2] is not None], float)
-    print(f"frozen before attaching: {len(f)} of {len(rows)} runs, {np.median(f[:,0]):.0f} mm from the grab point (median; {f[:,0].min():.0f} to {f[:,0].max():.0f})")
-    print(f"  forward move the network asks for: {np.median(f[:,1]):+.2f} mm per step")
-    print(f"  same moment, told that it just moved 2 mm forward: {np.median(f[:,2]):+.2f} mm per step")
+    for group in dict.fromkeys(re.sub(r"_s\d$", "", n) for n in names):
+        mine = [r for r in rows if re.sub(r"_s\d$", "", r[0]) == group]
+        f = np.array([r[2:] for r in mine if r[2] is not None], float).reshape(-1, 3)
+        print(f"{group}: frozen before attaching in {len(f)} of {len(mine)} runs", end="")
+        if len(f):
+            print(f", {np.median(f[:,0]):.0f} mm from the grab point (median; {f[:,0].min():.0f} to {f[:,0].max():.0f})")
+            print(f"    forward move asked for {np.median(f[:,1]):+.2f} mm per step; told that it just moved 2 mm forward: {np.median(f[:,2]):+.2f}"
+                  + ("" if "noprev" not in group else "  (this version does not see it)"), end="")
+        print()
+    if sys.argv[1:]:
+        sys.exit()
     near = slow = steps = 0
     for r in load_bc_runs():
         o, a = r["obs"][:-1], r["actions"]

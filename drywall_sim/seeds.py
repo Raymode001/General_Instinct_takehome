@@ -17,12 +17,14 @@ GROUPS = {
     "recordings_high_error": [*range(10200, 10220)],   # reported only, never trained on
     # Fresh recordings to test the finished converter once. Never for training, validation or the final test.
     "converter_check": [*range(50000, 50050)],
+    # Second BC round: extra ordinary recordings (the MORE set). Used in order until 264 have succeeded.
+    "recordings_more": [*range(60000, 60400)],
     # Later stages.
     "training": [*range(20000, 22000)],                # simulator data for offline RL
     "validation": [*range(30000, 30100)],              # choosing models and settings
     "final_test": [*range(40000, 40100)],              # stage 8 only
 }
-MAY_TRAIN_ON = ("recordings", "training")
+MAY_TRAIN_ON = ("recordings", "recordings_more", "training")
 
 _FINAL = frozenset(GROUPS["final_test"])
 _FINAL_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "final_evaluation.py"

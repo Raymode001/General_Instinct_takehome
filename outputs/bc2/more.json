@@ -1,0 +1,2666 @@
+[
+ {
+  "seed": 60000,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 171,
+  "cause": "success"
+ },
+ {
+  "seed": 60001,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 186,
+  "cause": "success"
+ },
+ {
+  "seed": 60002,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 136,
+  "cause": "success"
+ },
+ {
+  "seed": 60003,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 136,
+  "cause": "success"
+ },
+ {
+  "seed": 60004,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60005,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 192,
+  "cause": "success"
+ },
+ {
+  "seed": 60006,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 149,
+  "cause": "success"
+ },
+ {
+  "seed": 60007,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 151,
+  "cause": "success"
+ },
+ {
+  "seed": 60008,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 155,
+  "cause": "success"
+ },
+ {
+  "seed": 60009,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 142,
+  "cause": "success"
+ },
+ {
+  "seed": 60010,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 162,
+  "cause": "success"
+ },
+ {
+  "seed": 60011,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 187,
+  "cause": "success"
+ },
+ {
+  "seed": 60012,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 224,
+  "cause": "success"
+ },
+ {
+  "seed": 60013,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 170,
+  "cause": "success"
+ },
+ {
+  "seed": 60014,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 145,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60015,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 237,
+  "cause": "success"
+ },
+ {
+  "seed": 60016,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60017,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 129,
+  "cause": "success"
+ },
+ {
+  "seed": 60018,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 148,
+  "cause": "success"
+ },
+ {
+  "seed": 60019,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 159,
+  "cause": "success"
+ },
+ {
+  "seed": 60020,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 166,
+  "cause": "success"
+ },
+ {
+  "seed": 60021,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 238,
+  "cause": "success"
+ },
+ {
+  "seed": 60022,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 134,
+  "cause": "success"
+ },
+ {
+  "seed": 60023,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 170,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60024,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 210,
+  "cause": "success"
+ },
+ {
+  "seed": 60025,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 221,
+  "cause": "success"
+ },
+ {
+  "seed": 60026,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 192,
+  "cause": "success"
+ },
+ {
+  "seed": 60027,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 199,
+  "cause": "success"
+ },
+ {
+  "seed": 60028,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 208,
+  "cause": "success"
+ },
+ {
+  "seed": 60029,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60030,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 135,
+  "cause": "success"
+ },
+ {
+  "seed": 60031,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 179,
+  "cause": "success"
+ },
+ {
+  "seed": 60032,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 163,
+  "cause": "success"
+ },
+ {
+  "seed": 60033,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 155,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60034,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 231,
+  "cause": "success"
+ },
+ {
+  "seed": 60035,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 127,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60036,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "never attached"
+ },
+ {
+  "seed": 60037,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 180,
+  "cause": "success"
+ },
+ {
+  "seed": 60038,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 121,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60039,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 194,
+  "cause": "success"
+ },
+ {
+  "seed": 60040,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 184,
+  "cause": "success"
+ },
+ {
+  "seed": 60041,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 187,
+  "cause": "success"
+ },
+ {
+  "seed": 60042,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 157,
+  "cause": "success"
+ },
+ {
+  "seed": 60043,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 193,
+  "cause": "success"
+ },
+ {
+  "seed": 60044,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 259,
+  "cause": "success"
+ },
+ {
+  "seed": 60045,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 213,
+  "cause": "success"
+ },
+ {
+  "seed": 60046,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 218,
+  "cause": "success"
+ },
+ {
+  "seed": 60047,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 242,
+  "cause": "success"
+ },
+ {
+  "seed": 60048,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 261,
+  "cause": "success"
+ },
+ {
+  "seed": 60049,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 176,
+  "cause": "success"
+ },
+ {
+  "seed": 60050,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60051,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 206,
+  "cause": "success"
+ },
+ {
+  "seed": 60052,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60053,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 170,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60054,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 246,
+  "cause": "success"
+ },
+ {
+  "seed": 60055,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 128,
+  "cause": "success"
+ },
+ {
+  "seed": 60056,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 44,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60057,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 200,
+  "cause": "success"
+ },
+ {
+  "seed": 60058,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 143,
+  "cause": "success"
+ },
+ {
+  "seed": 60059,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 147,
+  "cause": "success"
+ },
+ {
+  "seed": 60060,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 146,
+  "cause": "success"
+ },
+ {
+  "seed": 60061,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 206,
+  "cause": "success"
+ },
+ {
+  "seed": 60062,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 149,
+  "cause": "success"
+ },
+ {
+  "seed": 60063,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60064,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 158,
+  "cause": "success"
+ },
+ {
+  "seed": 60065,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 157,
+  "cause": "success"
+ },
+ {
+  "seed": 60066,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 142,
+  "cause": "success"
+ },
+ {
+  "seed": 60067,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 154,
+  "cause": "success"
+ },
+ {
+  "seed": 60068,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 125,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60069,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 143,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60070,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60071,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 217,
+  "cause": "success"
+ },
+ {
+  "seed": 60072,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 215,
+  "cause": "success"
+ },
+ {
+  "seed": 60073,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 148,
+  "cause": "success"
+ },
+ {
+  "seed": 60074,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 172,
+  "cause": "success"
+ },
+ {
+  "seed": 60075,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 200,
+  "cause": "success"
+ },
+ {
+  "seed": 60076,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 152,
+  "cause": "success"
+ },
+ {
+  "seed": 60077,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 125,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60078,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 128,
+  "cause": "success"
+ },
+ {
+  "seed": 60079,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 145,
+  "cause": "success"
+ },
+ {
+  "seed": 60080,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 215,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60081,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 189,
+  "cause": "success"
+ },
+ {
+  "seed": 60082,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 158,
+  "cause": "success"
+ },
+ {
+  "seed": 60083,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 233,
+  "cause": "success"
+ },
+ {
+  "seed": 60084,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 167,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60085,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 161,
+  "cause": "success"
+ },
+ {
+  "seed": 60086,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 148,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60087,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60088,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 167,
+  "cause": "success"
+ },
+ {
+  "seed": 60089,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 247,
+  "cause": "success"
+ },
+ {
+  "seed": 60090,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 165,
+  "cause": "success"
+ },
+ {
+  "seed": 60091,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 214,
+  "cause": "success"
+ },
+ {
+  "seed": 60092,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 238,
+  "cause": "success"
+ },
+ {
+  "seed": 60093,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 158,
+  "cause": "success"
+ },
+ {
+  "seed": 60094,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 184,
+  "cause": "success"
+ },
+ {
+  "seed": 60095,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 128,
+  "cause": "success"
+ },
+ {
+  "seed": 60096,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60097,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 161,
+  "cause": "success"
+ },
+ {
+  "seed": 60098,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 162,
+  "cause": "success"
+ },
+ {
+  "seed": 60099,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 179,
+  "cause": "success"
+ },
+ {
+  "seed": 60100,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 219,
+  "cause": "success"
+ },
+ {
+  "seed": 60101,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 126,
+  "cause": "success"
+ },
+ {
+  "seed": 60102,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 200,
+  "cause": "success"
+ },
+ {
+  "seed": 60103,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 174,
+  "cause": "success"
+ },
+ {
+  "seed": 60104,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 127,
+  "cause": "success"
+ },
+ {
+  "seed": 60105,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 132,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60106,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60107,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 197,
+  "cause": "success"
+ },
+ {
+  "seed": 60108,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 149,
+  "cause": "success"
+ },
+ {
+  "seed": 60109,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 220,
+  "cause": "success"
+ },
+ {
+  "seed": 60110,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 167,
+  "cause": "success"
+ },
+ {
+  "seed": 60111,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 247,
+  "cause": "success"
+ },
+ {
+  "seed": 60112,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 202,
+  "cause": "success"
+ },
+ {
+  "seed": 60113,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 151,
+  "cause": "success"
+ },
+ {
+  "seed": 60114,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 210,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60115,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 47,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60116,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 241,
+  "cause": "success"
+ },
+ {
+  "seed": 60117,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 127,
+  "cause": "success"
+ },
+ {
+  "seed": 60118,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 213,
+  "cause": "success"
+ },
+ {
+  "seed": 60119,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 164,
+  "cause": "success"
+ },
+ {
+  "seed": 60120,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 189,
+  "cause": "success"
+ },
+ {
+  "seed": 60121,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 203,
+  "cause": "success"
+ },
+ {
+  "seed": 60122,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 189,
+  "cause": "success"
+ },
+ {
+  "seed": 60123,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 177,
+  "cause": "success"
+ },
+ {
+  "seed": 60124,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60125,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 199,
+  "cause": "success"
+ },
+ {
+  "seed": 60126,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 182,
+  "cause": "success"
+ },
+ {
+  "seed": 60127,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 126,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60128,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 240,
+  "cause": "success"
+ },
+ {
+  "seed": 60129,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 251,
+  "cause": "success"
+ },
+ {
+  "seed": 60130,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 146,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60131,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 190,
+  "cause": "success"
+ },
+ {
+  "seed": 60132,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 132,
+  "cause": "success"
+ },
+ {
+  "seed": 60133,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60134,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 171,
+  "cause": "success"
+ },
+ {
+  "seed": 60135,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60136,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 179,
+  "cause": "success"
+ },
+ {
+  "seed": 60137,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 200,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60138,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60139,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60140,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 129,
+  "cause": "success"
+ },
+ {
+  "seed": 60141,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 161,
+  "cause": "success"
+ },
+ {
+  "seed": 60142,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 174,
+  "cause": "success"
+ },
+ {
+  "seed": 60143,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 159,
+  "cause": "success"
+ },
+ {
+  "seed": 60144,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 227,
+  "cause": "success"
+ },
+ {
+  "seed": 60145,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 43,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60146,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60147,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 147,
+  "cause": "success"
+ },
+ {
+  "seed": 60148,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 184,
+  "cause": "success"
+ },
+ {
+  "seed": 60149,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 147,
+  "cause": "success"
+ },
+ {
+  "seed": 60150,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 233,
+  "cause": "success"
+ },
+ {
+  "seed": 60151,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 169,
+  "cause": "success"
+ },
+ {
+  "seed": 60152,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 136,
+  "cause": "success"
+ },
+ {
+  "seed": 60153,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 188,
+  "cause": "success"
+ },
+ {
+  "seed": 60154,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 198,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60155,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 219,
+  "cause": "success"
+ },
+ {
+  "seed": 60156,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 198,
+  "cause": "success"
+ },
+ {
+  "seed": 60157,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60158,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 256,
+  "cause": "success"
+ },
+ {
+  "seed": 60159,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 131,
+  "cause": "success"
+ },
+ {
+  "seed": 60160,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 141,
+  "cause": "success"
+ },
+ {
+  "seed": 60161,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 156,
+  "cause": "success"
+ },
+ {
+  "seed": 60162,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 147,
+  "cause": "success"
+ },
+ {
+  "seed": 60163,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 173,
+  "cause": "success"
+ },
+ {
+  "seed": 60164,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 156,
+  "cause": "success"
+ },
+ {
+  "seed": 60165,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 162,
+  "cause": "success"
+ },
+ {
+  "seed": 60166,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 226,
+  "cause": "success"
+ },
+ {
+  "seed": 60167,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 159,
+  "cause": "success"
+ },
+ {
+  "seed": 60168,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 238,
+  "cause": "success"
+ },
+ {
+  "seed": 60169,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 231,
+  "cause": "success"
+ },
+ {
+  "seed": 60170,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 182,
+  "cause": "success"
+ },
+ {
+  "seed": 60171,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 156,
+  "cause": "success"
+ },
+ {
+  "seed": 60172,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 225,
+  "cause": "success"
+ },
+ {
+  "seed": 60173,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 154,
+  "cause": "success"
+ },
+ {
+  "seed": 60174,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 190,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60175,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 157,
+  "cause": "success"
+ },
+ {
+  "seed": 60176,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 145,
+  "cause": "success"
+ },
+ {
+  "seed": 60177,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 129,
+  "cause": "success"
+ },
+ {
+  "seed": 60178,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 146,
+  "cause": "success"
+ },
+ {
+  "seed": 60179,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 172,
+  "cause": "success"
+ },
+ {
+  "seed": 60180,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60181,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 172,
+  "cause": "success"
+ },
+ {
+  "seed": 60182,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 141,
+  "cause": "success"
+ },
+ {
+  "seed": 60183,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 154,
+  "cause": "success"
+ },
+ {
+  "seed": 60184,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 169,
+  "cause": "success"
+ },
+ {
+  "seed": 60185,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 180,
+  "cause": "success"
+ },
+ {
+  "seed": 60186,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 223,
+  "cause": "success"
+ },
+ {
+  "seed": 60187,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 225,
+  "cause": "success"
+ },
+ {
+  "seed": 60188,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 199,
+  "cause": "success"
+ },
+ {
+  "seed": 60189,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60190,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 203,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60191,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60192,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 193,
+  "cause": "success"
+ },
+ {
+  "seed": 60193,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 235,
+  "cause": "success"
+ },
+ {
+  "seed": 60194,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60195,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 199,
+  "cause": "success"
+ },
+ {
+  "seed": 60196,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 159,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60197,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 165,
+  "cause": "success"
+ },
+ {
+  "seed": 60198,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 240,
+  "cause": "success"
+ },
+ {
+  "seed": 60199,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 181,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60200,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 148,
+  "cause": "success"
+ },
+ {
+  "seed": 60201,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 134,
+  "cause": "success"
+ },
+ {
+  "seed": 60202,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 171,
+  "cause": "success"
+ },
+ {
+  "seed": 60203,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 166,
+  "cause": "success"
+ },
+ {
+  "seed": 60204,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 138,
+  "cause": "success"
+ },
+ {
+  "seed": 60205,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 164,
+  "cause": "success"
+ },
+ {
+  "seed": 60206,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 135,
+  "cause": "success"
+ },
+ {
+  "seed": 60207,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 148,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60208,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 249,
+  "cause": "success"
+ },
+ {
+  "seed": 60209,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 157,
+  "cause": "success"
+ },
+ {
+  "seed": 60210,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 176,
+  "cause": "success"
+ },
+ {
+  "seed": 60211,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 225,
+  "cause": "success"
+ },
+ {
+  "seed": 60212,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60213,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 162,
+  "cause": "success"
+ },
+ {
+  "seed": 60214,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 166,
+  "cause": "success"
+ },
+ {
+  "seed": 60215,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 239,
+  "cause": "success"
+ },
+ {
+  "seed": 60216,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 146,
+  "cause": "success"
+ },
+ {
+  "seed": 60217,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 187,
+  "cause": "success"
+ },
+ {
+  "seed": 60218,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 143,
+  "cause": "success"
+ },
+ {
+  "seed": 60219,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 163,
+  "cause": "success"
+ },
+ {
+  "seed": 60220,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 223,
+  "cause": "success"
+ },
+ {
+  "seed": 60221,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 186,
+  "cause": "success"
+ },
+ {
+  "seed": 60222,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 135,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60223,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 261,
+  "cause": "success"
+ },
+ {
+  "seed": 60224,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 135,
+  "cause": "success"
+ },
+ {
+  "seed": 60225,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 182,
+  "cause": "success"
+ },
+ {
+  "seed": 60226,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 233,
+  "cause": "success"
+ },
+ {
+  "seed": 60227,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60228,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 198,
+  "cause": "success"
+ },
+ {
+  "seed": 60229,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 223,
+  "cause": "success"
+ },
+ {
+  "seed": 60230,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 136,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60231,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 154,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60232,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 157,
+  "cause": "success"
+ },
+ {
+  "seed": 60233,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 174,
+  "cause": "success"
+ },
+ {
+  "seed": 60234,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 171,
+  "cause": "success"
+ },
+ {
+  "seed": 60235,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60236,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 132,
+  "cause": "success"
+ },
+ {
+  "seed": 60237,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60238,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 153,
+  "cause": "success"
+ },
+ {
+  "seed": 60239,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60240,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 220,
+  "cause": "success"
+ },
+ {
+  "seed": 60241,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 172,
+  "cause": "success"
+ },
+ {
+  "seed": 60242,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 135,
+  "cause": "success"
+ },
+ {
+  "seed": 60243,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 188,
+  "cause": "success"
+ },
+ {
+  "seed": 60244,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 202,
+  "cause": "success"
+ },
+ {
+  "seed": 60245,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 181,
+  "cause": "success"
+ },
+ {
+  "seed": 60246,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 134,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60247,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 209,
+  "cause": "success"
+ },
+ {
+  "seed": 60248,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60249,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 137,
+  "cause": "success"
+ },
+ {
+  "seed": 60250,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 151,
+  "cause": "success"
+ },
+ {
+  "seed": 60251,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 188,
+  "cause": "success"
+ },
+ {
+  "seed": 60252,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 140,
+  "cause": "success"
+ },
+ {
+  "seed": 60253,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 136,
+  "cause": "success"
+ },
+ {
+  "seed": 60254,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 129,
+  "cause": "success"
+ },
+ {
+  "seed": 60255,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60256,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 163,
+  "cause": "success"
+ },
+ {
+  "seed": 60257,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 143,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60258,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60259,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 253,
+  "cause": "success"
+ },
+ {
+  "seed": 60260,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 238,
+  "cause": "success"
+ },
+ {
+  "seed": 60261,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 246,
+  "cause": "success"
+ },
+ {
+  "seed": 60262,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 184,
+  "cause": "success"
+ },
+ {
+  "seed": 60263,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 228,
+  "cause": "success"
+ },
+ {
+  "seed": 60264,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60265,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 180,
+  "cause": "success"
+ },
+ {
+  "seed": 60266,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 238,
+  "cause": "success"
+ },
+ {
+  "seed": 60267,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 139,
+  "cause": "success"
+ },
+ {
+  "seed": 60268,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 205,
+  "cause": "success"
+ },
+ {
+  "seed": 60269,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 178,
+  "cause": "success"
+ },
+ {
+  "seed": 60270,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 145,
+  "cause": "success"
+ },
+ {
+  "seed": 60271,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 38,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60272,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 193,
+  "cause": "success"
+ },
+ {
+  "seed": 60273,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 185,
+  "cause": "success"
+ },
+ {
+  "seed": 60274,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 211,
+  "cause": "success"
+ },
+ {
+  "seed": 60275,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60276,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 200,
+  "cause": "success"
+ },
+ {
+  "seed": 60277,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60278,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 169,
+  "cause": "success"
+ },
+ {
+  "seed": 60279,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 156,
+  "cause": "success"
+ },
+ {
+  "seed": 60280,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 178,
+  "cause": "success"
+ },
+ {
+  "seed": 60281,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 255,
+  "cause": "success"
+ },
+ {
+  "seed": 60282,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 170,
+  "cause": "success"
+ },
+ {
+  "seed": 60283,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 130,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60284,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60285,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 144,
+  "cause": "success"
+ },
+ {
+  "seed": 60286,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60287,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 114,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60288,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 192,
+  "cause": "success"
+ },
+ {
+  "seed": 60289,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 155,
+  "cause": "success"
+ },
+ {
+  "seed": 60290,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 148,
+  "cause": "success"
+ },
+ {
+  "seed": 60291,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 189,
+  "cause": "success"
+ },
+ {
+  "seed": 60292,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 214,
+  "cause": "success"
+ },
+ {
+  "seed": 60293,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 246,
+  "cause": "success"
+ },
+ {
+  "seed": 60294,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 234,
+  "cause": "success"
+ },
+ {
+  "seed": 60295,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 201,
+  "cause": "success"
+ },
+ {
+  "seed": 60296,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 184,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60297,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 138,
+  "cause": "success"
+ },
+ {
+  "seed": 60298,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 136,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60299,
+  "status": "replayed",
+  "ending": "weld_broken",
+  "clean": true,
+  "steps": 34,
+  "cause": "attached, then weld_broken"
+ },
+ {
+  "seed": 60300,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60301,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 240,
+  "cause": "success"
+ },
+ {
+  "seed": 60302,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 152,
+  "cause": "success"
+ },
+ {
+  "seed": 60303,
+  "status": "replayed",
+  "ending": "timeout",
+  "clean": true,
+  "steps": 300,
+  "cause": "attached, never released: panel not flush for 0.3 s"
+ },
+ {
+  "seed": 60304,
+  "status": "replayed",
+  "ending": "wall_force",
+  "clean": true,
+  "steps": 142,
+  "cause": "pressed the wall above 20 N"
+ },
+ {
+  "seed": 60305,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 200,
+  "cause": "success"
+ },
+ {
+  "seed": 60306,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 168,
+  "cause": "success"
+ },
+ {
+  "seed": 60307,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 174,
+  "cause": "success"
+ },
+ {
+  "seed": 60308,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 166,
+  "cause": "success"
+ },
+ {
+  "seed": 60309,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 150,
+  "cause": "success"
+ },
+ {
+  "seed": 60310,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 234,
+  "cause": "success"
+ },
+ {
+  "seed": 60311,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 142,
+  "cause": "success"
+ },
+ {
+  "seed": 60312,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 210,
+  "cause": "success"
+ },
+ {
+  "seed": 60313,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 136,
+  "cause": "success"
+ },
+ {
+  "seed": 60314,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 249,
+  "cause": "success"
+ },
+ {
+  "seed": 60315,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 168,
+  "cause": "success"
+ },
+ {
+  "seed": 60316,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 156,
+  "cause": "success"
+ },
+ {
+  "seed": 60317,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 170,
+  "cause": "success"
+ },
+ {
+  "seed": 60318,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 151,
+  "cause": "success"
+ },
+ {
+  "seed": 60319,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 209,
+  "cause": "success"
+ },
+ {
+  "seed": 60320,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 163,
+  "cause": "success"
+ },
+ {
+  "seed": 60321,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 221,
+  "cause": "success"
+ },
+ {
+  "seed": 60322,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 197,
+  "cause": "success"
+ },
+ {
+  "seed": 60323,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 186,
+  "cause": "success"
+ },
+ {
+  "seed": 60324,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 202,
+  "cause": "success"
+ },
+ {
+  "seed": 60325,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 208,
+  "cause": "success"
+ },
+ {
+  "seed": 60326,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 180,
+  "cause": "success"
+ },
+ {
+  "seed": 60327,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 149,
+  "cause": "success"
+ },
+ {
+  "seed": 60328,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 162,
+  "cause": "success"
+ },
+ {
+  "seed": 60329,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 131,
+  "cause": "success"
+ },
+ {
+  "seed": 60330,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 226,
+  "cause": "success"
+ },
+ {
+  "seed": 60331,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 241,
+  "cause": "success"
+ },
+ {
+  "seed": 60332,
+  "status": "replayed",
+  "ending": "success",
+  "clean": true,
+  "steps": 137,
+  "cause": "success"
+ }
+]

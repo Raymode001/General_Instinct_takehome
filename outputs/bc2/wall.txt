@@ -1,0 +1,4 @@
+One step before the first touch, median (largest)
+  data                             touched 20: off target along the wall 1.4 (4.9) mm | tilted against the wall 0.2 (0.5) deg | asked move 0.6 (1.0) mm per step | steps until the end 13.0 (16.0)
+  bc2/corrections_a1_noprev_s2     touched 24: off target along the wall 5.6 (25.2) mm | tilted against the wall 0.5 (3.2) deg | asked move 0.6 (3.4) mm per step | steps until the end 3.0 (137.0)
+  bc2/corrections_a1_noprev_s0     touched 25: off target along the wall 5.4 (29.1) mm | tilted against the wall 1.6 (2.9) deg | asked move 1.5 (3.9) mm per step | steps until the end 2.0 (9.0)

@@ -1,0 +1,12 @@
+bc/a1_prev: frozen before attaching in 20 of 60 runs, 17 mm from the grab point (median; 7 to 40)
+    forward move asked for -0.02 mm per step; told that it just moved 2 mm forward: +0.92
+training data 5-25 mm before the grab point: 510 of 14950 steps (3.4%), 13% of them nearly still (under 0.5 mm)
+bc/a1_noprev: frozen before attaching in 0 of 20 runs
+bc2/corrections_a1_prev: frozen before attaching in 8 of 60 runs, 9 mm from the grab point (median; 6 to 17)
+    forward move asked for +0.03 mm per step; told that it just moved 2 mm forward: +0.59
+bc2/corrections_a1_noprev: frozen before attaching in 17 of 60 runs, 12 mm from the grab point (median; 5 to 25)
+    forward move asked for +0.00 mm per step; told that it just moved 2 mm forward: +0.00  (this version does not see it)
+bc2/more_a1_prev: frozen before attaching in 12 of 60 runs, 9 mm from the grab point (median; 6 to 451)
+    forward move asked for -0.00 mm per step; told that it just moved 2 mm forward: +0.04
+bc2/more_a1_noprev: frozen before attaching in 8 of 60 runs, 11 mm from the grab point (median; 8 to 13)
+    forward move asked for +0.02 mm per step; told that it just moved 2 mm forward: +0.02  (this version does not see it)

@@ -41,24 +41,34 @@ def split_runs(runs):
     return [runs[i] for i in order[:N_TRAIN]], [runs[i] for i in order[N_TRAIN:]]
 
 
+def learnable(r):
+    """Steps of a run that may be learned. Pushed and stopped steps of the corrections set may not."""
+    return r.get("use", np.ones(len(r["actions"]), bool))
+
+
 def scaling(train_runs):
-    """Mean and spread, from the runs given and nothing else."""
-    obs = np.concatenate([r["obs"][:-1] for r in train_runs]).astype(np.float64)
-    act = np.concatenate([r["actions"] for r in train_runs])
+    """Mean and spread, from the learnable steps of the runs given and nothing else."""
+    obs = np.concatenate([r["obs"][:-1][learnable(r)] for r in train_runs]).astype(np.float64)
+    act = np.concatenate([r["actions"][learnable(r)] for r in train_runs])
     return dict(obs_mean=obs.mean(0), obs_std=np.maximum(obs.std(0), MIN_OBS_SCALE),
                 act_mean=act.mean(0), act_std=np.maximum(act.std(0), MIN_ACT_SCALE))
 
 
 def samples(runs, scale, chunk):
-    """(inputs, next `chunk` actions, which of those exist). Never reaches across the end of a run."""
+    """(inputs, next `chunk` actions, which of those exist). Never reaches across the end of a run.
+
+    A group that contains any step that must not be learned is dropped as a whole.
+    """
     X, Y, M = [], [], []
     for r in runs:
         a = (r["actions"] - scale["act_mean"]) / scale["act_std"]
         n = len(a)
         i = np.arange(n)[:, None] + np.arange(chunk)
-        X.append((r["obs"][:-1] - scale["obs_mean"]) / scale["obs_std"])
-        Y.append(a[np.minimum(i, n - 1)])
-        M.append(i < n)
+        inside = np.minimum(i, n - 1)
+        keep = learnable(r)[inside].all(1)
+        X.append(((r["obs"][:-1] - scale["obs_mean"]) / scale["obs_std"])[keep])
+        Y.append(a[inside][keep])
+        M.append((i < n)[keep])
     return [torch.tensor(np.concatenate(x), dtype=torch.float32) for x in (X, Y, M)]
 
 

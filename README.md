@@ -1,7 +1,7 @@
 # Drywall placement: simulator, task, synthetic UMI recordings and cloning (stages 1-5)
 
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
-Reasons for the choices: [DECISIONS.md](DECISIONS.md).
+Where things stand: [STATUS.md](STATUS.md). Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
 ## Run it (Windows, developed on Python 3.11.3)
 
@@ -32,6 +32,14 @@ Stage 5, behavioural cloning (policy files are in `policies/bc`):
 .venv\Scripts\python scripts\stage5_report.py
 ```
 
+Second round (the sets are saved; `make_corrections.py` and `make_more.py` remake them):
+
+```
+.venv\Scripts\python scripts\train_bc2.py corrections:a1_noprev:2                      # SET:VERSION:TRAINING SEED
+.venv\Scripts\python scripts\evaluate_bc.py --round2 corrections_a1_noprev_s2
+.venv\Scripts\python scripts\stage5_round2_report.py
+```
+
 ## Files
 
 | File | What it does |
@@ -56,7 +64,7 @@ Stage 5, behavioural cloning (policy files are in `policies/bc`):
 | `drywall_sim/bc.py`, `evaluate.py` | Cloning: data split, scaling, training, policy files; running a policy and noting how far it got |
 | `drywall_sim/corrections.py` | Disturbed replays that show how to return to the path |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set. Test 12: second round |
 
 ## Simulator actions (stage 1)
 

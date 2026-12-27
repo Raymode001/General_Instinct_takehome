@@ -198,7 +198,7 @@ target 80, and never places it.** Work stopped here, as agreed. No data was adde
   the data was made, not tested. Only 3.4 % of the steps are 5-25 mm before the grab point.
 - **At the wall** the weld nearly always breaks by torque (over 5 Nm), after touching off target or slightly tilted.
 
-### Corrections set (data only; nothing has been trained on it yet)
+### Corrections set
 
 (User) 264 disturbed, successful copies of the 66 training recordings, in `data/corrections`, made by
 `scripts/make_corrections.py`; counts in `outputs/bc/corrections.txt`.
@@ -213,6 +213,57 @@ target 80, and never places it.** Work stopped here, as agreed. No data was adde
 | 55 | Stops happen only where the plan is moving, not where the person paused | Otherwise they would teach waiting. |
 | 56 | Kept only if the run succeeds cleanly and no disturbance makes the tool touch the panel or the panel touch the wall | |
 
+### Second and last BC round: more runs, or runs with corrections?
+
+**Final BC policy: `policies/bc_final.pt`** = CORRECTIONS, 1 action, without the previous action, training seed 2.
+It places 10 of 100 validation starts. The three seeds of that version placed 0, 4 and 10, so 10 is the lucky end: expect about 5.
+
+| Set | Runs | Steps | Learnable steps (1 action) | Examples (8 actions) |
+|---|---|---|---|---|
+| Original | 66 | 12,635 | 12,635 | 12,635 |
+| MORE: 66 + 264 new ordinary recordings (seeds from 60000) | 330 | 60,348 | 60,348 | 60,348 |
+| CORRECTIONS: 66 + 264 disturbed copies | 330 | 67,253 | 64,288 | 58,172 |
+
+MORE needed 333 recordings for 264 successes (79 %).
+
+Average per 100 validation starts, 1 action (number of training seeds):
+
+| | Attached | Lifted | Reached the wall | Placed |
+|---|---|---|---|---|
+| Original, sees previous action (3) | 36.3 | 16.7 | 11.3 | 0 |
+| Original, does not (1) | 77 | 6 | 5 | 0 |
+| MORE, sees it (3) | 77.0 | 58.3 | 29.3 | 1.0 |
+| MORE, does not (3) | 63.7 | 54.0 | 45.3 | 0 |
+| CORRECTIONS, sees it (3) | 48.3 | 26.7 | 18.7 | 0.3 |
+| **CORRECTIONS, does not (3)** | 60.0 | 51.3 | **50.7** | **4.7** |
+
+8 actions, one seed each, placed: original 3 / 2 (with / without previous action; seed 0), MORE 1 / 0, CORRECTIONS 0 / 9.
+
+| # | Decision | Reason |
+|---|---|---|
+| 57 | (User) Two sets of equal size, same network and settings, same 12 stopping runs; steps marked "don't learn" are dropped, and any group of 8 containing one | |
+| 58 | Ran beyond the request, inside the time limit: 3 seeds for both 1-action inputs and one 8-action run for the other input | By the rule, one seed would have chosen "sees previous action" for CORRECTIONS on 1 placement against 0, although it reached the wall 25 times against 60. With three seeds the order reversed: 0.3 against 4.7. |
+| 59 | Final policy chosen by validation success over all policies of both rounds | (User) It predicts one action, as stage 7 needs. |
+| 60 | (User) All runs kept with rewards for stage 6: `data/more` with its 69 failures, and the 14 failed corrections tries in `data/corrections_failed` | BC loads neither. |
+
+**What it shows**
+
+- 66 runs were too few: with five times the data, the 1-action policies reach the wall 1.7 to 10 times as often, whichever kind is added.
+- Corrections add something ordinary runs do not: a similar number reach the wall (51 against 45), but they arrive straighter
+  (median end angle 0.8 deg against 6.2) and only they place more than the odd panel. With 0, 4 and 10 this is suggestive, not proven.
+- The freeze is weaker, not gone (`outputs/bc2/freeze.txt`): with the previous action as input, 20 of 60 runs froze before,
+  8 (CORRECTIONS) and 12 (MORE) now. Policies that do not see it can also stop short (17 and 8 of 60), so copying is not the only cause.
+- What stops it now is the wall. One step before touching, the final policy is 5.6 mm off sideways and 0.5 deg tilted (median; other
+  seed 1.6 deg), the training runs 1.4 mm and 0.2 deg (`outputs/bc2/wall.txt`). A 0.6 m panel that lands tilted twists the weld past 5 Nm,
+  typically 2 to 3 steps after touching. The policy does not see wall force, and no training run shows how to correct after touching.
+- Training seeds matter a lot (0, 4, 10). Differences of a few placements between versions mean little.
+
+| # | Decision | Reason |
+|---|---|---|
+| 61 | (User) From stage 6 on: every start runs in one of 6 separate processes (8 logical cores, 2 left free), PyTorch uses 1 thread each, and all randomness comes from the run's own seed | Already so in this round. Checked on 10 validation starts against one process: `outputs/bc2/parallel_check.txt`. |
+
+(User) This was the last BC round.
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |
@@ -221,7 +272,7 @@ target 80, and never places it.** Work stopped here, as agreed. No data was adde
 | Final test seeds raise an error everywhere except in `scripts/final_evaluation.py` (stage 8) | `seeds.check_seed`, called by every reset. It stops mistakes, not someone who edits the code |
 | Splits are by whole run; every version of a run stays in its group | One file per run, in the folder of its seed's group |
 | Normalization uses training data only | Tested for all 8 policy files: equal to the scaling of the 66 runs, not of the 78 |
-| Models and settings are chosen on validation starts only | Tested: every evaluation file holds exactly the 100 validation starts. Their scores are slightly optimistic, because they also chose the version |
+| Models and settings are chosen on validation starts only | Tested: every evaluation file holds exactly the 100 validation starts. **The same 100 starts have now been used repeatedly: 24 policies in two BC rounds, and for diagnosis.** The final policy is the best of 24 on them, so its 10 is optimistic. Only the stage 8 final test gives a clean number |
 | The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved, with and without steady contacts |
 | Replay actions use only the plan, the robot's commanded pose and the step limits | Tested by moving the true panel and target: same actions |
 | Disturbed copies stay in their original run's group | Tested: `data/corrections` holds copies of the 66 training runs only, none of the 12 stopping runs |
