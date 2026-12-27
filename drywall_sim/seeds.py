@@ -15,6 +15,8 @@ GROUPS = {
     "recordings": [*range(10000, 10100)],
     "recordings_bad": [*range(10100, 10120)],
     "recordings_high_error": [*range(10200, 10220)],   # reported only, never trained on
+    # Fresh recordings to test the finished converter once. Never for training, validation or the final test.
+    "converter_check": [*range(50000, 50050)],
     # Later stages.
     "training": [*range(20000, 22000)],                # simulator data for offline RL
     "validation": [*range(30000, 30100)],              # choosing models and settings

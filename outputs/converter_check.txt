@@ -1,0 +1,6 @@
+new, 50 recordings  : accepted 50/50, placed 43/50 = 86% (95 % range 74% to 93%), clean 43
+    {'success': 43, 'attached, never released: panel not flush for 0.3 s': 3, 'pressed the wall above 20 N': 3, 'attached, then weld_broken': 1} 
+    placed runs: position error median 1.88, largest 4.31 mm; wall force median 9.0, largest 19.8 N
+stage 4, 100 recordings: accepted 100/100, placed 78/100 = 78% (95 % range 69% to 85%), clean 78
+    {'success': 78, 'attached, never released: panel not flush for 0.3 s': 10, 'pressed the wall above 20 N': 10, 'attached, then weld_broken': 2} 
+    placed runs: position error median 1.87, largest 6.22 mm; wall force median 8.6, largest 19.8 N
