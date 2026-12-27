@@ -89,7 +89,7 @@ def path_plot(seed):
     ax[1].plot(c.source_time[1:], off(c.source_time, conv)[1:], color=BLUE, lw=2, label="converted")
     both = np.r_[off(rec.t, raw), off(c.source_time, conv)[1:]]
     lo, hi = np.nanmin(both), np.nanmax(both)
-    ax[1].text(rec.release_signal - 0.3, lo, "steady approach:\nsame line, different timing", color=MUTED, ha="right", va="bottom")
+    ax[1].text(c.source_time[np.argmin(off(c.source_time, conv))] - 0.8, lo, "steady approach:\nsame line, different timing", color=MUTED, ha="right", va="bottom")
     for te, name in ((rec.attach_signal, "attach"), (rec.release_signal, "release")):
         ax[1].axvline(te - SIGNAL_DELAY, color=MUTED, lw=1, ls=":")
         ax[1].text(te - SIGNAL_DELAY + 0.1, hi + 0.12 * (hi - lo), name, color=MUTED)
