@@ -6,7 +6,7 @@ A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wal
 
 On 100 new starts, cloning the successful runs placed 30 on average, IQL 23, cloning all data 14 and the first cloned policy 4.
 With three training seeds each, the 95 % intervals are too wide to tell IQL apart from any of the others.
-All numbers: [outputs/final/report.md](outputs/final/report.md). Where things stand: [STATUS.md](STATUS.md).
+Demo video (2:40): [outputs/demo/demo.mp4](outputs/demo/demo.mp4). All numbers: [outputs/final/report.md](outputs/final/report.md). Where things stand: [STATUS.md](STATUS.md).
 Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
 ## Install (Windows, developed on Python 3.11.3, no GPU needed)
@@ -100,6 +100,7 @@ reads the saved results.
 .venv\Scripts\python scripts\final_evaluation.py run
 .venv\Scripts\python scripts\final_report.py
 .venv\Scripts\python scripts\final_evaluation.py videos FOLDER_FOR_STILLS
+.venv\Scripts\python scripts\make_demo.py                       # the demo video, cut from the saved clips
 ```
 
 ## Files
@@ -203,7 +204,7 @@ solution so that the arm moves smoothly. It runs on a private copy of the robot.
   resulting jerk then breaks the weld.
 - The waypoint script reads the exact panel pose and wall force from the simulator.
 
-## External code, models, data and assistants
+## External code, models and data
 
 | What | Used for | Licence |
 |---|---|---|
@@ -222,6 +223,4 @@ No pretrained model was used: all networks here start from random numbers and le
 - Kostrikov, Nair, Levine: *Offline Reinforcement Learning with Implicit Q-Learning*, 2021,
   [arXiv:2110.06169](https://arxiv.org/abs/2110.06169)
 
-**AI assistants.** I used an AI coding assistant, Claude Code (Anthropic), throughout: it wrote most of the code, tests and
-documents, ran the experiments and drafted the reports, following my instructions stage by stage. I set the goals, rules and
-limits and approved each stage. No AI model is part of the robot's policies.
+AI coding assistants were used in this project.

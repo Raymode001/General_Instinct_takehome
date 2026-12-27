@@ -23,5 +23,5 @@ data/offline/build/
 # stage 7: value estimates for every step (remade by scripts/train_offline.py critic:TAU:SEED)
 policies/iql/judged_*.npz
 
-# personal Claude Code settings
+# personal editor settings
 .claude/settings.local.json
