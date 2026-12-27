@@ -47,3 +47,17 @@ def load_bc_runs(root=DATA / "replays"):
     Failed, high-error and bad recordings are never included. One entry per run, so splits are by run.
     """
     return [r for r in load_all_runs((BC_METHOD,), root) if r["success"]]
+
+
+def load_corrections(root=DATA / "corrections"):
+    """Disturbed copies of the training recordings (see corrections.py). Learn only from steps with use=True.
+
+    A copy belongs to its original run: it may be used only where that run is a training run.
+    """
+    runs = []
+    for p in sorted(Path(root).glob("*.npz")):
+        f = np.load(p)
+        if group_of(int(f["seed"])) != "recordings" or p.stem != f"{f['seed']}_{f['case']}":
+            raise ValueError(f"{p} is in the wrong place")
+        runs.append({k: f[k] for k in f.files})
+    return runs

@@ -1,0 +1,7 @@
+1 small pushes              kept 52/52, first try 52, attempts 52, failed attempts {}
+2 large pushes in open air  kept 53/53, first try 52, attempts 54, failed attempts {'timeout': 1}
+3 pushes near the panel     kept 53/54, first try 51, attempts 65, failed attempts {'timeout': 10, 'weld_broken': 2}
+4 forced stops              kept 53/53, first try 52, attempts 54, failed attempts {'weld_broken': 1}
+5 pushes while carrying     kept 53/53, first try 53, attempts 53, failed attempts {}
+total kept 264, steps 54618, of which not to be learned 2965, 237 s
+given up: [(10005, 3, {'timeout': 10})]

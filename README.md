@@ -54,8 +54,9 @@ Stage 5, behavioural cloning (policy files are in `policies/bc`):
 | `drywall_sim/umi_convert.py` | Turns a recording into robot actions, or rejects it with a reason |
 | `drywall_sim/umi_replay.py`, `umi_data.py` | Replay; loading the data BC and stage 6 may use |
 | `drywall_sim/bc.py`, `evaluate.py` | Cloning: data split, scaling, training, policy files; running a policy and noting how far it got |
+| `drywall_sim/corrections.py` | Disturbed replays that show how to return to the path |
 | `scripts/` | Reach check, videos, stage 4 dataset, diagnosis, reports |
-| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning |
+| `tests/` | Tests 1-4: stage 1. Tests 5-7: reward ranking, 100 script runs, endings and rules. Test 8: data leakage. Test 9: conversion. Test 10: cloning. Test 11: corrections set |
 
 ## Simulator actions (stage 1)
 

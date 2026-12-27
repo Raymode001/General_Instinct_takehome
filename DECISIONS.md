@@ -198,6 +198,21 @@ target 80, and never places it.** Work stopped here, as agreed. No data was adde
   the data was made, not tested. Only 3.4 % of the steps are 5-25 mm before the grab point.
 - **At the wall** the weld nearly always breaks by torque (over 5 Nm), after touching off target or slightly tilted.
 
+### Corrections set (data only; nothing has been trained on it yet)
+
+(User) 264 disturbed, successful copies of the 66 training recordings, in `data/corrections`, made by
+`scripts/make_corrections.py`; counts in `outputs/bc/corrections.txt`.
+
+| # | Decision | Reason |
+|---|---|---|
+| 50 | (User) Five cases: small pushes; large pushes in open air (20-50 mm, up to 5 deg); pushes 5-40 mm from the panel (short, sideways, tilted); forced stops of 0.3-1 s; pushes while carrying, also in the last 50 mm before the wall | They cover the places where the first policies froze or drifted. |
+| 51 | Each run gets four copies in four of the five cases. A copy that fails 10 times is replaced by the same case from a training run that had skipped it | Happened once: 10005 near the panel (it failed 10 of 10 forced stops too). It presses the wall so lightly that attaching 0.08 mm closer is enough to miss. So 10005 has three copies and one other run five. |
+| 52 | Sizes not given by the user: small pushes 3-15 mm, up to 2 deg; near the panel 3-15 mm back, 3-10 mm sideways or 1-3 deg; in the last 50 mm 2-8 mm, with the tilt limited by the room left | |
+| 53 | After a disturbance the robot returns at up to 8 mm and 2 deg per step, or 3 mm and 1 deg near the panel or wall. The plan waits until it is back | At full speed (25 mm per step) it would jab the panel. |
+| 54 | Pushed and stopped steps are saved with `use=False` and must not be learned. "Previous action" is what the controller last asked for, never the push; after a stop it is zero | The policy will never see its own previous action being a push. |
+| 55 | Stops happen only where the plan is moving, not where the person paused | Otherwise they would teach waiting. |
+| 56 | Kept only if the run succeeds cleanly and no disturbance makes the tool touch the panel or the panel touch the wall | |
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |
@@ -209,4 +224,5 @@ target 80, and never places it.** Work stopped here, as agreed. No data was adde
 | Models and settings are chosen on validation starts only | Tested: every evaluation file holds exactly the 100 validation starts. Their scores are slightly optimistic, because they also chose the version |
 | The converter sees readings with errors, never a true pose | Tested with all true-pose functions disabled and the scene moved, with and without steady contacts |
 | Replay actions use only the plan, the robot's commanded pose and the step limits | Tested by moving the true panel and target: same actions |
+| Disturbed copies stay in their original run's group | Tested: `data/corrections` holds copies of the 66 training runs only, none of the 12 stopping runs |
 | Several replays of one recording never end up on both sides of a split | BC loads one method only; `load_all_runs` must be split by seed (to be checked in stage 6) |
