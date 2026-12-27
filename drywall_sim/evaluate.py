@@ -1,6 +1,8 @@
 """Runs a policy from one random start and notes how far it got. Used from stage 5 on."""
 import numpy as np
 
+from .script import TaskScript
+
 POINTS = ("attached", "lifted", "touched_wall", "released")
 
 
@@ -33,20 +35,34 @@ def swing(m):
     return np.percentile(x, 95) - np.percentile(x, 5), 1 / freq[np.argmax(f * (freq > 0.2))]
 
 
+class Watched:
+    """A task whose step() goes through the measuring code; everything else is the task's own."""
+
+    def __init__(self, task, step):
+        self._task, self.step = task, step
+
+    def __getattr__(self, name):
+        return getattr(self._task, name)
+
+
 def rollout(task, policy, seed, on_step=None):
     """`touched_wall` means: while the panel was held. Trajectories are not returned on purpose:
-    evaluation starts must never become training data."""
+    evaluation starts must never become training data. policy None = the scripted expert, which reads exact poses."""
     obs = task.reset(seed)
-    policy.reset()
+    if policy is not None:
+        policy.reset()
     reached = dict.fromkeys(POINTS)
     peak = weld = torque = score = 0.0
     where, seen, sent, tilt = "air", [], [], None
-    while task.ending is None:
+    info = None
+
+    def step(a):
+        nonlocal obs, info, peak, weld, torque, score, where, tilt
         held = task.sim.weld.active
-        a = policy.act(obs)
         seen.append(obs)
         sent.append(np.clip(a, -1, 1))
-        obs, reward, _, _, info = task.step(a)
+        out = task.step(a)
+        obs, reward, _, _, info = out
         score += reward * task.weights.discount ** (task.steps - 1)
         c = info["sim"]["contacts"]
         held |= info["sim"]["attached_now"]
@@ -61,6 +77,13 @@ def rollout(task, policy, seed, on_step=None):
         where = "wall" if ("panel", "wall") in c else "rack" if ("panel", "rack") in c else "air"
         if on_step:
             on_step(info)
+        return out
+
+    if policy is None:              # the scripted expert, measured by exactly the same code
+        TaskScript(Watched(task, step)).run()
+    else:
+        while task.ending is None:
+            step(policy.act(obs))
     r = dict(seed=seed, ending=task.ending, clean=info["clean"], seconds=task.steps * task.sim.cfg.control_dt,
              final_mm=info["target_dist"] * 1e3, final_deg=float(np.rad2deg(info["target_angle"])),
              final_gap_mm=info["back_gap"] * 1e3, peak_wall=peak, last_weld_force=weld, last_weld_torque=torque, score=score,

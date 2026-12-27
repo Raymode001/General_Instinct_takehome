@@ -332,6 +332,21 @@ Seed 1 chose the settings, so it is optimistic. On seeds 2 and 3 alone: 9.5 / 11
 | 77 | **Expectile 0.9 was trained but not driven.** Its V averaged 314 points at the end; at most 110 is possible | Decided before any IQL driving result. No bug found: data checked, and the critics find the exact answer of a tiny known problem. Likely reason: always leaning to the optimistic guess adds a small error per step, and runs that end by time-out have no real ending to correct it. Values were not capped, because that would only hide it. |
 | 78 | Checkpoint and setting chosen on training seed 1: most placed, then most reaching the wall, then the earlier one. Used unchanged for seeds 2 and 3 | Rule fixed before the runs. Six of the eight IQL candidates got only the first 50 starts: they had placed at most 12, the two leaders 24 and 27. Cut for lack of time. |
 
+# Stage 8: final test
+
+FINAL_RESULTS
+
+**Rules fixed before the first run**
+
+| # | Decision | Reason |
+|---|---|---|
+| 79 | (User) All 12 frozen policies (four kinds, three training seeds) and the scripted expert, once each on the same 100 starts. A crash repeats only the missing runs | |
+| 80 | The expert is measured by the same code as the policies. It reads exact poses and wall force, so it shows what the task allows, not what a robot could do | Rehearsed on 6 `validation_2` starts: all 72 policy runs repeated stage 7 exactly. |
+| 81 | "Forbidden collision" = arm or tool hits rack, wall, floor or itself (ends the run), or the panel touches the rack again after lifting, or the wall outside the target zone (these make a placement not clean) | Same rules as the task since stage 2. |
+| 82 | 95 % intervals count both the spread between the 3 training seeds and between the 100 starts (two-way random effects, t distribution with Satterthwaite degrees of freedom); differences are taken start by start and seed by seed. Expert: exact binomial interval | Tried on simulated results with a known answer: covers the truth 90-100 % of the time. The usual bootstrap covered only 79-90 % when seeds differ. |
+| 83 | Two policies count as told apart only if the interval of their difference leaves out 0 | |
+| 84 | Videos: first clean success and first run with the most common failure, in order of training seed and start. Filming repeats counted runs and must give the same result | The films are not extra tests. |
+
 # Data leakage rules (standing)
 
 | Rule | Where it is enforced |

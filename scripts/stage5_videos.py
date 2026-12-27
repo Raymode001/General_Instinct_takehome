@@ -35,6 +35,7 @@ def video(name, seed, out, label, folder="policies/bc2"):
     imageio.mimwrite(out, frames + frames[-1:] * 15, fps=10, quality=8, macro_block_size=8)
     print(out.name, name, seed, res["cause"], f"{res['final_mm']:.1f} mm, {res['peak_wall']:.1f} N")
     Image.fromarray(frames[len(frames) // 2]).save(sys.argv[1] + f"/{out.stem}.png")
+    return res
 
 
 if __name__ == "__main__":
