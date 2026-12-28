@@ -107,6 +107,7 @@ reads the saved results.
 
 `outputs/demo/demo.mp4` was built by `make_demo.py` and then edited by hand: its final pauses and result labels were added
 in the edit. Running the script again makes the unedited version and overwrites the file.
+`outputs/demo/stills.png` shows eight frames of the edited video; the script overwrites it too.
 
 ## Files
 
@@ -207,7 +208,7 @@ solution so that the arm moves smoothly. It runs on a private copy of the robot.
 - The panel is perfectly rigid, and lighter than real drywall.
 - The controller must know the panel's mass roughly. With the controller assuming 1 kg, 0.7 and 1.3 kg panels
   were placed but a 2 kg panel was not. Update `payload_estimate` when changing `panel_mass`.
-- The lead cap limits steady pushing, not impact: a bare tool hitting the wall at 30 mm/s still peaks near 92 N.
+- The lead cap limits steady pushing, not impact: a bare tool hitting the wall at 30 mm/s still peaks near 85 N.
 - Under a steady downward pull of about 45 N the arm gives way before the weld's static load reaches 60 N; the
   resulting jerk then breaks the weld.
 - The waypoint script reads the exact panel pose and wall force from the simulator.

@@ -16,7 +16,7 @@ Each entry: what was decided, and why. "User" marks decisions made or approved b
 | 10 | Test 1 thresholds: overlap = more than 0.5 mm penetration; still = under 1 mm and 0.5 deg over 2 s | MuJoCo resting contacts always sink in slightly. |
 | 11 | Layout kept as planned; the arm's rest posture has the elbow swung out sideways | The first reach check failed 0/9: with the elbow straight up, joint 6 sat at its limit. The arm could reach every pose in another posture, so the posture changed, not the layout. Now 39/39 starts pass (8 corners, centre, 30 random). |
 | 12 | (User, approved after stage 1) Arm motors softened to 13.3 % of Menagerie's stiffness and damping (about 600 Nm/rad at the shoulder) | At full stiffness a blocked tool pushed at about 185 N even with a 2 mm lead cap. The softer values are close to libfranka's example gains. |
-| 13 | **Lead cap: 3 mm and 2 deg** (`max_lead_pos`, `max_lead_rot`) | Upper bound: a blocked bare tool must level off below the 60 N weld limit (measured 45 N). Lower bound: normal motion must not be slowed (the script needs at most 1 mm, abrupt full-speed reversals 2 mm). The cap applies to the command the motors receive; when it acts, the unexecuted part is forgotten. |
+| 13 | **Lead cap: 3 mm and 2 deg** (`max_lead_pos`, `max_lead_rot`) | Upper bound: a blocked bare tool must level off below the 60 N weld limit (measured 45 N in stage 1, 42 N in the final simulator). Lower bound: normal motion must not be slowed (the script needs at most 1 mm, abrupt full-speed reversals 2 mm). The cap applies to the command the motors receive; when it acts, the unexecuted part is forgotten. |
 | 14 | Commands are smoothed, with speed and acceleration feed-forward | Without it the arm lagged up to 15 mm in free motion, so any useful cap would have throttled it. |
 | 15 | (User, approved after stage 1) Change to the original plan: the controller compensates for the panel's estimated weight while attached (`payload_estimate`) | The plan compensated the arm only. Holding 1 kg then used 9 mm of lead, so no cap could both carry the panel and keep blocked force under 60 N. Real Frankas offer this (`setLoad`). The panel keeps its full weight in the physics and on the weld. |
 | 16 | The fixture is tested, and switches on, at the moment of release | If it fired on first touch, it would lock in a poor placement before it could be corrected. If the conditions fail, the panel falls. |
@@ -31,7 +31,7 @@ Each entry: what was decided, and why. "User" marks decisions made or approved b
   lead cap then holds back almost every step. If panel mass is changed or randomized, decide explicitly whether
   `payload_estimate` follows it.
 - **The lead cap limits steady pushing, not impact.** The bare tool driven into the wall at 30 mm/s peaked at 92 N
-  before levelling off at about 45 N (369 N peak without the cap). That is above both the 60 N weld limit and the
+  before levelling off at about 45 N (369 N peak without the cap). In the final simulator: 85 N, then 42 N (385 N without the cap). That is above both the 60 N weld limit and the
   20 N wall-force limit. The script avoids this only by approaching at 3 mm/s (4.8 N peak); nothing in `step()`
   enforces a slow approach, so a learned policy could still hit the wall hard.
 
@@ -340,9 +340,9 @@ Everything: `outputs/final/report.md`, chart `results.png`, single runs `runs.js
 | Placed of 100 | seed 1 | seed 2 | seed 3 | average | 95 % interval |
 |---|---|---|---|---|---|
 | BC checkpoint | 0 | 3 | 9 | 4.0 | 0 to 15 |
-| BC all data | 17 | 4 | 22 | 14.3 | 0 to 37 |
+| BC all data | 17 | 4 | 22 | 14.3 | 0 to 36 |
 | BC successes | 33 | 46 | 11 | 30.0 | 0 to 74 |
-| IQL | 31 | 24 | 14 | 23.0 | 3 to 44 |
+| IQL | 31 | 24 | 14 | 23.0 | 2 to 44 |
 | Scripted expert, exact information | | | | 100 | 96 to 100 |
 
 | Difference in points | average | 95 % interval |
