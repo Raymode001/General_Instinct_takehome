@@ -1,12 +1,14 @@
 # Drywall placement: simulator, synthetic UMI recordings, cloning, offline RL and final test
 
+**[Technical report (PDF)](report.pdf)** | **[Demo video](outputs/demo/demo.mp4)** (2:56)
+
 A Franka Panda picks a 0.6 x 0.4 m panel off a rack and places it flush on a wall, in MuJoCo.
 
 ![Panels placed in the final test](outputs/final/results.png)
 
 On 100 new starts, cloning the successful runs placed 30 on average, IQL 23, cloning all data 14 and the first cloned policy 4.
 With three training seeds each, the 95 % intervals are too wide to tell IQL apart from any of the others.
-Demo video (2:40): [outputs/demo/demo.mp4](outputs/demo/demo.mp4). All numbers: [outputs/final/report.md](outputs/final/report.md). Where things stand: [STATUS.md](STATUS.md).
+All numbers: [outputs/final/report.md](outputs/final/report.md). Where things stand: [STATUS.md](STATUS.md).
 Reasons for the choices: [DECISIONS.md](DECISIONS.md).
 
 ## Install (Windows, developed on Python 3.11.3, no GPU needed)
@@ -100,8 +102,11 @@ reads the saved results.
 .venv\Scripts\python scripts\final_evaluation.py run
 .venv\Scripts\python scripts\final_report.py
 .venv\Scripts\python scripts\final_evaluation.py videos FOLDER_FOR_STILLS
-.venv\Scripts\python scripts\make_demo.py                       # the demo video, cut from the saved clips
+.venv\Scripts\python scripts\make_demo.py                       # the demo video before editing, cut from the saved clips
 ```
+
+`outputs/demo/demo.mp4` was built by `make_demo.py` and then edited by hand: its final pauses and result labels were added
+in the edit. Running the script again makes the unedited version and overwrites the file.
 
 ## Files
 
