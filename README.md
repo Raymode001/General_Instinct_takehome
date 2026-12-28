@@ -143,7 +143,10 @@ Policies do not use this directly; they use `DrywallTask` below.
 
 `obs, reward, terminated, truncated, info = DrywallTask().step(action)`, 6 numbers in [-1, 1], 10 times a second.
 
-**What the policy sees (31 numbers)**
+**What the simulator provides (31 numbers)**
+
+The final policies read the first 25; they do not see the previous action. IQL's value networks see all 31, during training
+only.
 
 | Value | Size | How a real robot gets it |
 |---|---|---|
@@ -223,4 +226,6 @@ No pretrained model was used: all networks here start from random numbers and le
 - Kostrikov, Nair, Levine: *Offline Reinforcement Learning with Implicit Q-Learning*, 2021,
   [arXiv:2110.06169](https://arxiv.org/abs/2110.06169)
 
-AI coding assistants were used in this project.
+No outside IQL or UMI code was used. The IQL implementation is in `drywall_sim/iql.py` and follows the paper.
+
+I directed the design, experiments and analysis. The code was written with an AI coding assistant (Claude Code).
