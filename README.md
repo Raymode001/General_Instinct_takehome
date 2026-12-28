@@ -105,9 +105,8 @@ reads the saved results.
 .venv\Scripts\python scripts\make_demo.py                       # the demo video before editing, cut from the saved clips
 ```
 
-`outputs/demo/demo.mp4` was built by `make_demo.py` and then edited by hand: its final pauses and result labels were added
-in the edit. Running the script again makes the unedited version and overwrites the file.
-`outputs/demo/stills.png` shows eight frames of the edited video; the script overwrites it too.
+`make_demo.py` makes the video without its final pauses and result labels, and overwrites `outputs/demo/demo.mp4` and
+`outputs/demo/stills.png`.
 
 ## Files
 
@@ -233,5 +232,3 @@ No pretrained model was used: all networks here start from random numbers and le
   [arXiv:2110.06169](https://arxiv.org/abs/2110.06169)
 
 No outside IQL or UMI code was used. The IQL implementation is in `drywall_sim/iql.py` and follows the paper.
-
-I directed the design, experiments and analysis. The code was written with an AI coding assistant (Claude Code).
