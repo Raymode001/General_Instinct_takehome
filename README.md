@@ -108,6 +108,21 @@ reads the saved results.
 `make_demo.py` makes the video without its final pauses and result labels, and overwrites `outputs/demo/demo.mp4` and
 `outputs/demo/stills.png`.
 
+## Random seeds
+
+| Used for | Seeds |
+|---|---|
+| Training, first cloning round | 0, 1, 2 |
+| Training, corrections round (the starting checkpoints) | 0, 1, 2 |
+| Training, stage 7 (IQL and continued cloning) | 1, 2, 3, continuing from checkpoints 0, 1, 2 |
+| Recordings for cloning | 10000-10099 |
+| Extra ordinary recordings | from 60000 |
+| Offline dataset, new runs | within 70000-73699 |
+| Validation, stage 5 / stage 7 | 30000-30099 / 31000-31099 |
+| Final test, used once | 40000-40099 |
+
+The full list is in `drywall_sim/seeds.py`. The code refuses to use the final test seeds outside the final test script.
+
 ## Files
 
 | File | What it does |
